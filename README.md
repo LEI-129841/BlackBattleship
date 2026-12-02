@@ -14,7 +14,7 @@ Testes de caixa-preta e aceitação de sistemas de software.
 | XXXXXX | Nome do Colega |
 
 ## Scrum Product Backlog
-
+*(colocar as user stories).*
 
 
 ## Testes de aceitação com Selenium
