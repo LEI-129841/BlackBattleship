@@ -25,44 +25,52 @@ public class MainPageTest {
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
         driver.get("https://www.jetbrains.com/");
-        
+
         mainPage = new MainPage(driver);
         mainPage.closePopUp();
     }
 
     @AfterEach
     public void tearDown() {
-      driver.quit();
+        driver.quit();
     }
-
 
     @Test
     public void search() throws InterruptedException {
-        Thread.sleep(3000);
+        Thread.sleep(2000); // Pausa inicial para ver a página carregada
         mainPage.searchButton.click();
-        //Thread.sleep(1000);
+        Thread.sleep(2000); // Pausa após clicar na pesquisa
+
         WebElement searchField = driver.findElement(By.cssSelector("[data-test-id='search-input']"));
         searchField.sendKeys("Selenium");
+        Thread.sleep(2000); // Pausa após escrever o texto
 
         WebElement submitButton = driver.findElement(By.cssSelector("button[data-test='full-search-button']"));
         submitButton.click();
-        //Thread.sleep(1000);
+        Thread.sleep(2000); // Pausa após submeter
+
         WebElement searchPageField = driver.findElement(By.cssSelector("input[data-test-id='search-input']"));
         assertEquals("Selenium", searchPageField.getAttribute("value"));
     }
 
     @Test
-    public void toolsMenu() {
+    public void toolsMenu() throws InterruptedException {
+        Thread.sleep(2000);
         mainPage.toolsMenu.click();
+        Thread.sleep(2000); // Pausa para ver o menu aberto
 
         WebElement menuPopup = driver.findElement(By.cssSelector("div[data-test='main-submenu']"));
         assertTrue(menuPopup.isDisplayed());
     }
 
     @Test
-    public void navigationToAllTools() {
+    public void navigationToAllTools() throws InterruptedException {
+        Thread.sleep(2000);
         mainPage.seeDeveloperToolsButton.click();
+        Thread.sleep(2000); // Pausa após o primeiro clique
+
         mainPage.findYourToolsButton.click();
+        Thread.sleep(2000); // Pausa após o segundo clique
 
         assertTrue(driver.getCurrentUrl().contains("/products/"));
         assertEquals("All Developer Tools and Products by JetBrains", driver.getTitle());
