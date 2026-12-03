@@ -1,0 +1,324 @@
+{
+  "id": "b50755f3-c210-4e32-bc4d-af822a601975",
+  "version": "2.0",
+  "name": "TestSuite_129849",
+  "url": "https://papergames.io",
+  "tests": [{
+    "id": "766523b8-8490-450b-83c3-0fcc12dea9c3",
+    "name": "UserStoryTest1",
+    "commands": [{
+      "id": "ede6d0ff-ed52-4f69-b4da-df575153c49a",
+      "comment": "Abri a página inicial",
+      "command": "open",
+      "target": "/en/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "9dc5f3dd-cd47-4e7c-afe6-e9bcb556f21a",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "1280x800",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "1a12661e-43c7-4ee0-9b70-b5beb11b4a3e",
+      "comment": "Abri a página da Batalha Naval",
+      "command": "click",
+      "target": "xpath=//img[@alt='Battleship']",
+      "targets": [
+        ["css=.game-item:nth-child(1) .img-fluid", "css:finder"],
+        ["xpath=//img[@alt='Battleship']", "xpath:img"],
+        ["xpath=//a/div/div/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "5d6cb636-f494-4c1d-87b4-c1b64967c766",
+      "comment": "Verifiquei o título \"Battleship Online\"",
+      "command": "assertText",
+      "target": "css=.h3",
+      "targets": [
+        ["css=.h3", "css:finder"],
+        ["xpath=//h1", "xpath:position"],
+        ["xpath=//h1[contains(.,'Battleship Online')]", "xpath:innerText"]
+      ],
+      "value": "Battleship Online"
+    }, {
+      "id": "d8196b5a-b7bc-4a27-b2c4-ffd05e1cac2c",
+      "comment": "Verifiquei o botão \"Play with a friend\"",
+      "command": "assertElementPresent",
+      "target": "xpath=//button[contains(.,'Play with a friend')]",
+      "targets": [
+        ["css=.w-100:nth-child(1) > .btn-lg .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "37d1083d-37d9-4ae9-963e-2420b60c016f",
+      "comment": "Verifiquei o botão \"Play vs robot\"",
+      "command": "assertElementPresent",
+      "target": "xpath=//button[contains(.,'Play vs robot')]",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "8ff2cca0-6ab7-4532-a264-9c89208aca9d",
+      "comment": "Verifiquei botão o \"Play online\"",
+      "command": "assertElementPresent",
+      "target": "xpath=//button[contains(.,'Play online')]",
+      "targets": [
+        ["css=.fw-normal:nth-child(2)", "css:finder"],
+        ["xpath=//span/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "26a4572a-b7e6-415a-92c3-b9d412280135",
+    "name": "UserStoryTest3",
+    "commands": [{
+      "id": "9a5b09e7-49c4-4fdb-bdf2-02db20e8824b",
+      "comment": "Abri a página inicial",
+      "command": "open",
+      "target": "/en/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "6e2c16bb-f537-4a2a-9608-fd9f77f21f2f",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "1280x800",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "0fc4b0e8-95ca-43ee-892b-596da9f4e4be",
+      "comment": "Abri a página da Batalha Naval",
+      "command": "click",
+      "target": "xpath=//img[@alt='Battleship']",
+      "targets": [
+        ["css=.game-item:nth-child(1) .img-fluid", "css:finder"],
+        ["xpath=//img[@alt='Battleship']", "xpath:img"],
+        ["xpath=//a/div/div/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a332f9e0-af8d-4653-80c8-6c026e000e17",
+      "comment": "Iniciei um jogo contra o robô",
+      "command": "click",
+      "target": "xpath=//button[contains(.,'Play vs robot')]",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "768122bd-d32f-4a74-9c5a-7989d9329b22",
+      "comment": "Verifiquei o adversário \"Paper Man\"",
+      "command": "assertText",
+      "target": "xpath=//*[normalize-space(text())='Paper Man']",
+      "targets": [
+        ["css=.flex-grow-1:nth-child(2) > .text-truncate", "css:finder"],
+        ["xpath=//div[2]/div[2]/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Paper Man')]", "xpath:innerText"]
+      ],
+      "value": "Paper Man"
+    }, {
+      "id": "90148fc8-1a38-4f35-bdf7-755a1921b4c8",
+      "comment": "Verifiquei o tabuleiro \"Your boats\"",
+      "command": "assertText",
+      "target": "css=.current-player .header",
+      "targets": [
+        ["css=.current-player .header", "css:finder"],
+        ["xpath=//div[@id='battleships']/div/div/div", "xpath:idRelative"],
+        ["xpath=//div/div/div/div/div", "xpath:position"]
+      ],
+      "value": "Your boats"
+    }]
+  }, {
+    "id": "3a4dd2aa-128d-49bb-afe2-89cdf8070f2b",
+    "name": "UserStoryTest4",
+    "commands": [{
+      "id": "530db924-295f-4ae7-867b-18c3c6af0df6",
+      "comment": "Abri a página inicial",
+      "command": "open",
+      "target": "/en/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d38c468e-981c-49fb-9084-f48b1f822921",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "1280x800",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "ff61bef0-844b-4668-850a-852945fcced4",
+      "comment": "Abri a página da Batalha Naval",
+      "command": "click",
+      "target": "xpath=//img[@alt='Battleship']",
+      "targets": [
+        ["css=.game-item:nth-child(1) .img-fluid", "css:finder"],
+        ["xpath=//img[@alt='Battleship']", "xpath:img"],
+        ["xpath=//a/div/div/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d3d6347e-0716-464a-ac90-d781d073ddf8",
+      "comment": "Criei um jogo com um amigo",
+      "command": "click",
+      "target": "xpath=//button[contains(.,'Play with a friend')]",
+      "targets": [
+        ["css=.w-100:nth-child(1) > .btn-lg > .front", "css:finder"],
+        ["xpath=//app-juicy-button/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "fb0f682b-ced8-44a0-b0a9-a4d1309ad7be",
+      "comment": "Esperar que a sala de convite carregue",
+      "command": "waitForElementVisible",
+      "target": "css=.copy-text > span",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "aa8216b2-23f1-4eef-bb32-d00fd82dd1c0",
+      "comment": "Verifiquei o link do convite criado para jogar",
+      "command": "assertElementPresent",
+      "target": "css=.copy-text > span",
+      "targets": [],
+      "value": "30000"
+    }, {
+      "id": "8ea8486c-e187-48b1-a01b-27ba0169c225",
+      "comment": "Verifiquei o texto \"Share this link with a friend\"",
+      "command": "assertText",
+      "target": "css=.display-6",
+      "targets": [
+        ["css=.display-6", "css:finder"],
+        ["xpath=//app-invite-friend/div", "xpath:position"]
+      ],
+      "value": "Share this link with a friend"
+    }]
+  }, {
+    "id": "92597625-955e-42a3-a5ca-e186482253e8",
+    "name": "UserStoryTest11",
+    "commands": [{
+      "id": "47bc5c89-9596-498c-92e0-e0d30b6c389f",
+      "comment": "Abri a página inicial",
+      "command": "open",
+      "target": "/en/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "13651914-985d-47ec-b48d-b62ba6442fd9",
+      "comment": "Inicialização da dimensão da janela",
+      "command": "setWindowSize",
+      "target": "1280x800",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "62f4a945-f5a9-47b9-a0ce-710aaa9d077d",
+      "comment": "Abri a página da Batalha Naval",
+      "command": "click",
+      "target": "xpath=//img[@alt='Battleship']",
+      "targets": [
+        ["css=.game-item:nth-child(1) .img-fluid", "css:finder"],
+        ["xpath=//img[@alt='Battleship']", "xpath:img"],
+        ["xpath=//a/div/div/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a3dce697-21c5-4ac3-a5a2-42ef870c03c8",
+      "comment": "Iniciei jogo contra o robô",
+      "command": "click",
+      "target": "xpath=//button[contains(.,'Play vs robot')]",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn > .front", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ded94131-b289-4712-a80c-65ae3084afa0",
+      "comment": "Esperei pela minha vez de jogar",
+      "command": "waitForElementVisible",
+      "target": "xpath=//*[contains(text(),'Attack your opponent')]",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "de869667-356e-415a-b57e-66d2ae673abd",
+      "comment": "Disparei sobre a primeira célula do tabuleiro do adversário",
+      "command": "click",
+      "target": "css=.cell-0-0 .circle",
+      "targets": [
+        ["css=.cell-0-0 .circle", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "ab79ba55-dc43-4406-89c2-05e25c047604",
+      "comment": "Esperei que o botão \"Resign\" ficasse disponível",
+      "command": "waitForElementVisible",
+      "target": "xpath=//button[normalize-space()='Resign']",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "5e60e0f4-a54f-4d01-ba0d-0fcf31abddc5",
+      "comment": "Cliquei em \"Resign\" para desistir do jogo",
+      "command": "click",
+      "target": "xpath=//button[normalize-space()='Resign']",
+      "targets": [
+        ["css=.btn", "css:finder"],
+        ["xpath=//span/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Resign')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "25acd44b-100a-4eea-be7c-d8c398f24c7b",
+      "comment": "Esperei pela janela de confirmação",
+      "command": "waitForElementVisible",
+      "target": "css=.btn-danger",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "94f1b6bb-ac60-4dba-983b-358b38b09b57",
+      "comment": "Verifiquei a pergunta \"Are you sure you want to continue?\"",
+      "command": "assertText",
+      "target": "css=.lead",
+      "targets": [],
+      "value": "Are you sure you want to continue?"
+    }, {
+      "id": "4d7ebec2-2011-46ff-9b28-f435ccb840c7",
+      "comment": "Confirmei a desistência",
+      "command": "click",
+      "target": "css=.btn-danger",
+      "targets": [
+        ["css=.btn-danger", "css:finder"],
+        ["xpath=(//button[@type='button'])[4]", "xpath:attributes"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-confirm-leave-dialog/app-dialog-layout/div/footer/button[2]", "xpath:idRelative"],
+        ["xpath=//footer/button[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ef521703-8e94-4a9f-89dd-f1e1f6ea83fb",
+      "comment": "Esperei pelo regresso à página da Batalha Naval",
+      "command": "waitForElementVisible",
+      "target": "xpath=//button[contains(.,'Play vs robot')]",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "622a1a55-4ed7-4b6c-b423-b8217b799f81",
+      "comment": "Verifiquei que voltei à página \"Battleship Online\"",
+      "command": "assertText",
+      "target": "css=.h3",
+      "targets": [],
+      "value": "Battleship Online"
+    }]
+  }],
+  "suites": [{
+    "id": "c2e77846-bb72-4de3-a25a-367dbbc07cfc",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["766523b8-8490-450b-83c3-0fcc12dea9c3"]
+  }],
+  "urls": ["https://papergames.io/"],
+  "plugins": []
+}
