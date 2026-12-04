@@ -1,0 +1,242 @@
+{
+  "id": "a0d9f907-1765-4d47-bfe5-246deda38fd3",
+  "version": "2.0",
+  "name": "TestSuite_129870",
+  "url": "https://papergames.io",
+  "tests": [{
+    "id": "b0d996c5-e72f-4174-95b5-0a66a72ceea4",
+    "name": "UserStoryTest8",
+    "commands": [{
+      "id": "5437130f-c179-4ed6-a8dd-0d6b6dbdec74",
+      "comment": "Abertura do site com o jogo",
+      "command": "open",
+      "target": "/pt-br/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "61c47926-aaca-4a6a-821b-a0e4e2356632",
+      "comment": "Click para selecionar o modo batalha naval",
+      "command": "click",
+      "target": "css=.game-item:nth-child(1) .img-fluid",
+      "targets": [
+        ["css=.game-item:nth-child(1) .img-fluid", "css:finder"],
+        ["xpath=//img[@alt='Batalha Naval']", "xpath:img"],
+        ["xpath=//a/div/div/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "e6686870-dbe1-459d-a534-e15102ab38fd",
+      "comment": "Click para selecionar o modo jogo com um robô",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "311f7cba-cd59-4c61-b651-b88b6bfbf53a",
+      "comment": "Click para selecionar a arma especial(míssil grande)",
+      "command": "click",
+      "target": "css=.weapon-button:nth-child(2) > img",
+      "targets": [
+        ["css=.weapon-button:nth-child(2) > img", "css:finder"],
+        ["xpath=//img[@alt='missile']", "xpath:img"],
+        ["xpath=//div[@id='player_weapons']/button[2]/img", "xpath:idRelative"],
+        ["xpath=//button[2]/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "afd11496-d10b-466a-a2d0-be461c004576",
+      "comment": "Disparo da arma especial (míssil grande)",
+      "command": "click",
+      "target": "css=.cell-4-4 .circle",
+      "targets": [
+        ["css=.cell-4-4 .circle", "css:finder"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "e6fb3dce-b7b2-45c1-863a-672d29270976",
+    "name": "UserStoryTest9",
+    "commands": [{
+      "id": "d778c223-d85b-4877-a71b-250d7f01648a",
+      "comment": "Abertura do site com o jogo",
+      "command": "open",
+      "target": "/pt-br/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "2b1435f7-5903-474b-b7c9-193053f082fb",
+      "comment": "Click para selecionar o modo batalha naval",
+      "command": "click",
+      "target": "css=.game-item:nth-child(1) .img-fluid",
+      "targets": [
+        ["css=.game-item:nth-child(1) .img-fluid", "css:finder"],
+        ["xpath=//img[@alt='Batalha Naval']", "xpath:img"],
+        ["xpath=//a/div/div/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "039d1322-d301-4aea-a182-18bc2090713c",
+      "comment": "Click para selecionar o modo jogo com um robô",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "db5da96a-fda1-4a05-82c0-3f2ab45ac670",
+      "comment": "Click no alvo do jogo",
+      "command": "click",
+      "target": "css=.target",
+      "targets": [
+        ["css=.target", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "83cdccf6-87d6-4adf-afdf-97a075e419d0",
+      "comment": "Click na célula correspondente do tabuleiro",
+      "command": "click",
+      "target": "css=.hover > .circle",
+      "targets": [
+        ["css=.hover > .circle", "css:finder"]
+      ],
+      "value": ""
+    }, {
+      "id": "b8ae2c73-66f4-447f-868e-07d5026f5df3",
+      "comment": "Click no ícone interativo para receber uma arma especial",
+      "command": "click",
+      "target": "css=.fa-question",
+      "targets": [
+        ["css=.fa-question", "css:finder"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "9dd26e01-a412-4695-a4bc-8f9d3067f725",
+    "name": "UserStoryTest2",
+    "commands": [{
+      "id": "f468f247-cbe8-4a7d-9f2b-cdabed18c528",
+      "comment": "Abertura do site com o jogo",
+      "command": "open",
+      "target": "/pt-br/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "41021cc0-6390-49b3-a8bb-ff9bf6a3aee4",
+      "comment": "Aumento da janela de visualização",
+      "command": "setWindowSize",
+      "target": "1552x832",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "824896bf-b1eb-41d5-8018-397bb180a3c3",
+      "comment": "Click no meu perfil",
+      "command": "click",
+      "target": "css=.credit",
+      "targets": [
+        ["css=.credit", "css:finder"],
+        ["xpath=//div/div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "597cf67b-3575-449c-a1b7-2e784efd1a62",
+      "comment": "Click na opção minha conta",
+      "command": "click",
+      "target": "css=.cdk-focused > .mat-mdc-menu-item-text > span",
+      "targets": [
+        ["css=.cdk-focused > .mat-mdc-menu-item-text > span", "css:finder"],
+        ["xpath=//div[@id='mat-menu-panel-serverApp0']/div/a/span/span", "xpath:idRelative"],
+        ["xpath=//a/span/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "fec5154d-d4e4-461b-8736-de61c33eab68",
+      "comment": "Click no nome de exibição",
+      "command": "click",
+      "target": "css=app-navigation > .d-flex",
+      "targets": [
+        ["css=app-navigation > .d-flex", "css:finder"],
+        ["xpath=//div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f5e469b7-a2bb-4c26-8ddb-eeb3537399f8",
+      "comment": "Escrita do novo nickname",
+      "command": "type",
+      "target": "id=mat-input-serverApp0",
+      "targets": [
+        ["id=mat-input-serverApp0", "id"],
+        ["css=#mat-input-serverApp0", "css:finder"],
+        ["xpath=//input[@id='mat-input-serverApp0']", "xpath:attributes"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Lei_129870"
+    }, {
+      "id": "39fe10c7-be39-43ad-ac1b-f17859f222d4",
+      "comment": "Click no botão de atualização do nome",
+      "command": "click",
+      "target": "css=.btn-secondary",
+      "targets": [
+        ["css=.btn-secondary", "css:finder"],
+        ["xpath=//div[3]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Atualização')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "fe6719cc-6268-4b86-8496-cad48739102d",
+    "name": "UserStoryTest6",
+    "commands": [{
+      "id": "0a0f5ac6-db23-44cc-aee0-f557fad80647",
+      "comment": "Abertura do site com o jogo",
+      "command": "open",
+      "target": "/pt-br/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "1932edf3-49e9-4239-afff-18da15dfdcd1",
+      "comment": "Click para selecionar o modo batalha naval",
+      "command": "click",
+      "target": "css=.game-item:nth-child(1) .img-fluid",
+      "targets": [
+        ["css=.game-item:nth-child(1) .img-fluid", "css:finder"],
+        ["xpath=//img[@alt='Batalha Naval']", "xpath:img"],
+        ["xpath=//a/div/div/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ca80acda-6eaa-4cda-9e82-431994def50a",
+      "comment": "Click para selecionar o modo jogo com um robô",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "cbdd938b-ffa2-488e-af8f-c5b94b8c8925",
+      "comment": "Click para disparar, mostrando que os barcos ja tinham sido colocados automaticamente",
+      "command": "click",
+      "target": "css=.hover > .circle",
+      "targets": [
+        ["css=.hover > .circle", "css:finder"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "ceed3185-03f1-4e24-a83c-34bd2abd9826",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["https://papergames.io/"],
+  "plugins": []
+}
