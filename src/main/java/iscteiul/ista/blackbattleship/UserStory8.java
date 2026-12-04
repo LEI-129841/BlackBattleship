@@ -1,15 +1,27 @@
+package iscteiul.ista.blackbattleship;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+import java.util.List;
 
 /**
- * Classe Page Object para a UserStoryTest8.
- * Contém os localizadores e operações para selecionar Batalha Naval contra robô e disparar míssil especial.
+ * Page Object da UserStoryTest8.
  */
 public class UserStory8 {
 
-    private WebDriver driver;
+    public static final String HOME_URL = "https://papergames.io/pt-br/";
+    private static final long HUMAN_PAUSE_MS = 1000;
+
+    private final WebDriver driver;
+    private final WebDriverWait wait;
 
     @FindBy(css = ".game-item:nth-child(1) .img-fluid")
     private WebElement battleshipGameImage;
@@ -23,29 +35,60 @@ public class UserStory8 {
     @FindBy(css = ".cell-4-4 .circle")
     private WebElement targetCell;
 
-    /**
-     * Construtor da classe UserStory8.
-     *
-     * @param driver Instância do WebDriver.
-     */
     public UserStory8(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
         PageFactory.initElements(driver, this);
     }
 
+    public void openHomePage() {
+        driver.get(HOME_URL);
+        dismissCookieConsent();
+        pause();
+    }
+
+    public void dismissCookieConsent() {
+        WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        try {
+            shortWait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".fc-consent-root")));
+        } catch (TimeoutException e) {
+            return;
+        }
+        List<WebElement> doNotConsent = driver.findElements(By.cssSelector(".fc-cta-do-not-consent"));
+        if (!doNotConsent.isEmpty() && doNotConsent.get(0).isDisplayed()) {
+            doNotConsent.get(0).click();
+        } else {
+            driver.findElement(By.cssSelector(".fc-cta-consent")).click();
+        }
+        shortWait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".fc-consent-root")));
+        pause();
+    }
+
     public void selectBattleshipGame() {
-        battleshipGameImage.click();
+        wait.until(ExpectedConditions.elementToBeClickable(battleshipGameImage)).click();
+        pause();
     }
 
     public void selectPlayWithRobot() {
-        playWithRobotButton.click();
+        wait.until(ExpectedConditions.elementToBeClickable(playWithRobotButton)).click();
+        pause();
     }
 
     public void selectSpecialWeapon() {
-        specialWeaponButton.click();
+        wait.until(ExpectedConditions.elementToBeClickable(specialWeaponButton)).click();
+        pause();
     }
 
     public void clickTargetCell() {
-        targetCell.click();
+        wait.until(ExpectedConditions.elementToBeClickable(targetCell)).click();
+        pause();
+    }
+
+    private void pause() {
+        try {
+            Thread.sleep(HUMAN_PAUSE_MS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 }

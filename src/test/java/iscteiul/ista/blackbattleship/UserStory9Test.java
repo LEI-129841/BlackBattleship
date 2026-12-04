@@ -1,27 +1,31 @@
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+package iscteiul.ista.blackbattleship;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import java.time.Duration;
 
 /**
- * Classe de Teste JUnit para a UserStoryTest9.
+ * Testes de aceitação (caixa-preta) da UserStoryTest9.
  */
 public class UserStory9Test {
 
     private WebDriver driver;
     private UserStory9 userStoryPage;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         driver = new ChromeDriver();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-        driver.get("https://papergames.io/pt-br/");
+        driver.manage().window().setSize(new Dimension(1280, 800));
         userStoryPage = new UserStory9(driver);
+        userStoryPage.openHomePage();
     }
 
     @Test
+    @DisplayName("US9 - Interações avançadas e ícone interativo")
     public void testUserStory9() {
         userStoryPage.selectBattleshipGame();
         userStoryPage.selectPlayWithRobot();
@@ -30,7 +34,7 @@ public class UserStory9Test {
         userStoryPage.clickQuestionIcon();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         if (driver != null) {
             driver.quit();

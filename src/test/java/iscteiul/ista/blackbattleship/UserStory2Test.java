@@ -1,29 +1,31 @@
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+package iscteiul.ista.blackbattleship;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import java.time.Duration;
 
 /**
- * Classe de Teste JUnit para a UserStoryTest2.
+ * Testes de aceitação (caixa-preta) da UserStoryTest2: Alteração de nickname.
  */
 public class UserStory2Test {
 
     private WebDriver driver;
     private UserStory2 userStoryPage;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         driver = new ChromeDriver();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
         driver.manage().window().setSize(new Dimension(1552, 832));
-        driver.get("https://papergames.io/pt-br/");
         userStoryPage = new UserStory2(driver);
+        userStoryPage.openHomePage();
     }
 
     @Test
+    @DisplayName("US2 - Utilizador atualiza o seu nickname com sucesso")
     public void testUpdateNickname() {
         userStoryPage.clickProfile();
         userStoryPage.clickMyAccount();
@@ -32,7 +34,7 @@ public class UserStory2Test {
         userStoryPage.clickUpdateButton();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         if (driver != null) {
             driver.quit();

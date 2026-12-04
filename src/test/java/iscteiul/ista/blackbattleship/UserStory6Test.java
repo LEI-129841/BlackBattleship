@@ -1,34 +1,38 @@
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+package iscteiul.ista.blackbattleship;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import java.time.Duration;
 
 /**
- * Classe de Teste JUnit para a UserStoryTest6.
+ * Testes de aceitação (caixa-preta) da UserStoryTest6.
  */
 public class UserStory6Test {
 
     private WebDriver driver;
     private UserStory6 userStoryPage;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         driver = new ChromeDriver();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-        driver.get("https://papergames.io/pt-br/");
+        driver.manage().window().setSize(new Dimension(1280, 800));
         userStoryPage = new UserStory6(driver);
+        userStoryPage.openHomePage();
     }
 
     @Test
+    @DisplayName("US6 - Seleção automática e clique no tabuleiro contra robô")
     public void testUserStory6() {
         userStoryPage.selectBattleshipGame();
         userStoryPage.selectPlayWithRobot();
         userStoryPage.clickHoverCell();
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         if (driver != null) {
             driver.quit();
