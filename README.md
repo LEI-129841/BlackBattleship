@@ -15,43 +15,26 @@ Testes de caixa-preta e aceitação de sistemas de software.
 
 ## Scrum Product Backlog
 
-* **US01:** Como utilizador, quero abrir a página principal do Black Battleship para conseguir iniciar a minha sessão de jogo.
-  
-* **US02:** Como utilizador, quero definir o meu nickname para ser identificado durante as partidas e campeonatos.
-  
-* **US03:** Como utilizador, quero criar um novo jogo para poder desafiar outros colegas.
-  
-* **US04:** Como utilizador, quero gerar um link de convite para o enviar diretamente a um adversário.
-  
-* **US05:** Como utilizador, quero optar por jogar contra um robot caso não tenha nenhum colega disponível.
-  
-* **US06:** Como utilizador, quero consultar as instruções do jogo na página principal para esclarecer dúvidas sobre as regras.
-  
-* **US07:** Como jogador, quero visualizar o meu tabuleiro para conseguir posicionar os meus navios estrategicamente.
-  
-* **US08:** Como jogador, quero colocar os meus navios no tabuleiro antes de iniciar os disparos.
-  
-* **US09:** Como jogador, quero rodar a orientação dos navios para encaixarem corretamente na grelha.
-  
-* **US10:** Como jogador, quero validar que a minha frota está toda colocada para poder avançar para o estado de combate.
-  
-* **US11:** Como jogador, quero selecionar uma coordenada no tabuleiro adversário para efetuar um disparo.
-  
-* **US12:** Como jogador, quero receber feedback visual imediato se o meu disparo resultou num "tiro na água" ou num "navio atingido".
-  
-* **US13:** Como jogador, quero visualizar o histórico ou o estado dos meus disparos anteriores para planear a próxima jogada.
-  
-* **US14:** Como jogador, quero aguardar pela jogada do adversário enquanto o turno dele estiver a decorrer.
-  
-* **US15:** Como jogador, quero receber uma notificação clara de vitória ou derrota assim que todos os navios de uma frota forem afundados.
-  
-* **US16:** Como utilizador, quero reiniciar uma nova partida após o término da anterior sem precisar de recarregar a aplicação inteira.
-  
-* **US17:** Como testador, quero gerar relatórios de execução detalhados utilizando o Allure Report para verificar o sucesso dos testes.
-  
-* **US18:** Como administrador de testes, quero integrar os testes automatizados com o Selenium WebDriver e Selenide para garantir a robustez contínua da aplicação
-
-
+| ID | User Story | Critérios de aceitação |
+|----|------------|------------------------|
+| US1 | Como **visitante**, quero aceder à página da Batalha Naval sem criar conta, para poder jogar de imediato. | A página `/en/battleship` abre e mostra as opções de jogo. |
+| US2 | Como **jogador**, quero definir o meu nickname, para ser identificado pelos adversários. | O nickname escolhido aparece no cabeçalho do jogo. |
+| US3 | Como **jogador**, quero jogar contra o robô, para poder jogar a qualquer hora sem adversário humano. | Ao clicar em "Play vs robot" inicia-se um jogo contra "Paper Man". |
+| US4 | Como **jogador**, quero criar um link de jogo para um amigo, para jogarmos juntos sem registo. | É gerado um link partilhável `/en/r/...`. |
+| US5 | Como **jogador**, quero ser emparelhado com um adversário aleatório online, para jogar contra outras pessoas. | "Play online" coloca o jogador em espera/emparelhamento. |
+| US6 | Como **jogador**, quero que os meus 5 navios (5, 4, 3, 3 e 2 quadrículas) sejam colocados automaticamente numa grelha 10x10, para começar a jogar rapidamente. | O tabuleiro "Your boats" mostra 5 navios. |
+| US7 | Como **jogador**, quero disparar sobre a grelha do adversário, alternando a vez, e voltar a jogar quando acerto. | Um disparo mostra fogo (acerto) ou água (falha); após acerto mantém-se a vez. |
+| US8 | Como **jogador**, quero usar armas especiais (míssil grande, chuva de mísseis, míssil nuclear), para atingir várias quadrículas de uma vez. | As armas aparecem com contador de utilizações e diminuem ao serem usadas. |
+| US9 | Como **jogador**, quero apanhar presentes que surgem no tabuleiro, para ganhar armas extra. | Acertar num presente incrementa o contador da arma correspondente. |
+| US10 | Como **jogador**, quero ver um temporizador para cada jogador, para saber quanto tempo me resta. | Ambos os jogadores têm relógio visível; o ativo está destacado. |
+| US11 | Como **jogador**, quero poder desistir do jogo ("Resign"), para terminar uma partida a qualquer momento. | Ao desistir, o jogo termina e é mostrado o ecrã final. |
+| US12 | Como **jogador**, quero, no fim do jogo, ver o meu nível, a experiência e a recompensa em moedas, e escolher "Play again" ou "Leave room". | O ecrã final mostra nível, recompensa e os dois botões. |
+| US13 | Como **jogador**, quero conversar com o adversário através do chat, para comunicar durante o jogo. | É possível enviar mensagens visíveis na sala. |
+| US14 | Como **organizador**, quero criar um torneio de Batalha Naval privado e partilhar o link, para organizar um campeonato entre amigos. | `create-tournament?game=Battleships` permite criar torneio e obter link. |
+| US15 | Como **jogador**, quero ver a lista de torneios disponíveis e os meus torneios, para poder participar. | "See all" e "My tournaments" listam torneios. |
+| US16 | Como **jogador**, quero consultar o leaderboard diário e o ranking RANKA, para comparar o meu desempenho. | É mostrada a contagem decrescente até 00:00:00 e o ranking dos últimos 30 dias. |
+| US17 | Como **jogador**, quero consultar o meu histórico de partidas de Batalha Naval, para rever os meus resultados. | `match-history?gameType=Battleships` lista partidas anteriores. |
+| US18 | Como **jogador**, quero aceder à loja (avatares, emojis, moedas), para personalizar o meu perfil. | A página `/en/shop` mostra as categorias. |
 ## Testes de aceitação com Selenium
 *(Espaço reservado para documentação dos testes desenvolvidos com Selenium WebDriver na Parte 1 e Parte B).*
 
