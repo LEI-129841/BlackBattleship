@@ -1,0 +1,243 @@
+{
+  "id": "12984100-0000-4000-8000-000000000001",
+  "version": "2.0",
+  "name": "TestSuite_129841",
+  "url": "https://papergames.io",
+  "tests": [
+    {
+      "id": "12984100-0000-4000-8000-000000000014",
+      "name": "UserStoryTest14",
+      "commands": [
+        {
+          "id": "12984100-0000-4000-8000-000000000100",
+          "comment": "Abrir a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000101",
+          "comment": "Abrir o formulário de torneio de Batalha Naval",
+          "command": "click",
+          "target": "css=a[href='/en/t/create-tournament?game=Battleships']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000102",
+          "comment": "Introduzir o nome do torneio privado",
+          "command": "type",
+          "target": "id=tf-name",
+          "targets": [],
+          "value": "LEI-129841 - Selenium IDE"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000103",
+          "comment": "Criar o torneio e abrir as opções de partilha",
+          "command": "click",
+          "target": "css=button.tf__cta-btn",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000104",
+          "comment": "Aguardar pelo endereço do torneio privado",
+          "command": "waitForElementVisible",
+          "target": "css=.copy-text > span",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000105",
+          "comment": "Guardar o endereço exibido para partilha",
+          "command": "storeText",
+          "target": "css=.copy-text > span",
+          "targets": [],
+          "value": "shareUrl"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000106",
+          "comment": "Abrir o torneio acabado de criar",
+          "command": "click",
+          "target": "xpath=//button[normalize-space(.)='Go to tournament']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000107",
+          "comment": "Confirmar o nome no torneio criado",
+          "command": "waitForElementVisible",
+          "target": "xpath=//main//h1[normalize-space(.)='LEI-129841 - Selenium IDE']",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000108",
+          "comment": "Guardar o endereço do torneio aberto",
+          "command": "executeScript",
+          "target": "return window.location.href;",
+          "targets": [],
+          "value": "openedUrl"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000200",
+          "comment": "Confirmar que o endereço de partilha corresponde ao torneio aberto",
+          "command": "assert",
+          "target": "openedUrl",
+          "targets": [],
+          "value": "${shareUrl}"
+        }
+      ]
+    },
+    {
+      "id": "12984100-0000-4000-8000-000000000015",
+      "name": "UserStoryTest15",
+      "commands": [
+        {
+          "id": "12984100-0000-4000-8000-000000000109",
+          "comment": "Abrir a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000110",
+          "comment": "Consultar o torneio diário público",
+          "command": "click",
+          "target": "linkText=See all",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000111",
+          "comment": "Confirmar que a classificação do torneio está disponível",
+          "command": "waitForElementVisible",
+          "target": "css=main app-tournament-leaderboard tr[app-tournament-leaderboard-player]",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000112",
+          "comment": "Abrir My tournaments com a sessão iniciada",
+          "command": "open",
+          "target": "/en/t/my-tournaments",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000113",
+          "comment": "Aguardar pela página de torneios pessoais",
+          "command": "waitForElementVisible",
+          "target": "xpath=//main//h1[normalize-space(.)='My tournaments']",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000114",
+          "comment": "Confirmar um torneio pessoal, criado no cenário anterior ou previamente",
+          "command": "waitForElementVisible",
+          "target": "css=main table tr.mat-mdc-row a.stretched-link",
+          "targets": [],
+          "value": "20000"
+        }
+      ]
+    },
+    {
+      "id": "12984100-0000-4000-8000-000000000016",
+      "name": "UserStoryTest16",
+      "commands": [
+        {
+          "id": "12984100-0000-4000-8000-000000000115",
+          "comment": "Abrir a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000116",
+          "comment": "Confirmar a contagem decrescente diária",
+          "command": "waitForElementVisible",
+          "target": "css=main countdown",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000117",
+          "comment": "Confirmar pelo menos uma posição no ranking diário",
+          "command": "waitForElementVisible",
+          "target": "css=main app-tournament-leaderboard tr[app-tournament-leaderboard-player]",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000118",
+          "comment": "Confirmar a coluna de pontuação no RANKA",
+          "command": "assertText",
+          "target": "css=main app-ranka-leaderboard th:last-child",
+          "targets": [],
+          "value": "Score"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000119",
+          "comment": "Confirmar a primeira pontuação do RANKA",
+          "command": "assertElementPresent",
+          "target": "css=main app-ranka-leaderboard tr[appprofileopener] td:last-child",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "12984100-0000-4000-8000-000000000017",
+      "name": "UserStoryTest17",
+      "commands": [
+        {
+          "id": "12984100-0000-4000-8000-000000000120",
+          "comment": "Abrir o histórico autenticado com o filtro de Batalha Naval",
+          "command": "open",
+          "target": "/en/match-history?gameType=Battleships",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000121",
+          "comment": "Confirmar a abertura do histórico",
+          "command": "waitForElementVisible",
+          "target": "xpath=//main//h1[normalize-space(.)='History']",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000122",
+          "comment": "Confirmar linhas de partidas ou a mensagem de histórico vazio",
+          "command": "waitForElementVisible",
+          "target": "xpath=//main//tr[contains(@class,'mat-mdc-row')] | //main//p[contains(.,\"haven't played any games with us\")]",
+          "targets": [],
+          "value": "20000"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "12984100-0000-4000-8000-000000000002",
+      "name": "BlackBattleship LEI-129841",
+      "persistSession": true,
+      "parallel": false,
+      "timeout": 120,
+      "tests": [
+        "12984100-0000-4000-8000-000000000014",
+        "12984100-0000-4000-8000-000000000015",
+        "12984100-0000-4000-8000-000000000016",
+        "12984100-0000-4000-8000-000000000017"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/"
+  ],
+  "plugins": []
+}
