@@ -17,6 +17,7 @@ public class MainPageTest {
     private WebDriver driver;
     private MainPage mainPage;
 
+
     @BeforeEach
     public void setUp() {
         Logger.getLogger("org.openqa.selenium").setLevel(Level.SEVERE);
@@ -24,17 +25,16 @@ public class MainPageTest {
         driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-        driver.get("https://www.jetbrains.com/");
-        
+        driver.get("<https://www.jetbrains.com/>");
+
         mainPage = new MainPage(driver);
         mainPage.closePopUp();
     }
 
     @AfterEach
     public void tearDown() {
-      driver.quit();
+        driver.quit();
     }
-
 
     @Test
     public void search() throws InterruptedException {
@@ -61,4 +61,6 @@ public class MainPageTest {
         assertTrue(driver.getCurrentUrl().contains("/products/"));
         assertEquals("All Developer Tools and Products by JetBrains", driver.getTitle());
     }
+
+
 }

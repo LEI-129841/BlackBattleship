@@ -43,4 +43,6 @@ public class MainPage {
     public void closePopUp() {
         cookieAllowButton.click();
     }
+
+
 }
