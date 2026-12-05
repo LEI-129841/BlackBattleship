@@ -1,0 +1,276 @@
+{
+  "id": "d8e2576b-01fb-4f6f-8ca8-06037bd374f8",
+  "version": "2.0",
+  "name": "TestSuite_129829",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [{
+    "id": "fb31836b-ea77-4657-a35f-6bce41f743cf",
+    "name": "UserStoryTest7",
+    "commands": [{
+      "id": "57a47ecd-2d81-41ca-9888-65c67200ccfd",
+      "comment": "Abrir página do jogo",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b70d2439-cdbd-4e60-97e3-2a26a56cd770",
+      "comment": "Escrita do user name",
+      "command": "type",
+      "target": "css=.input-xl",
+      "targets": [
+        ["css=.input-xl", "css:finder"],
+        ["xpath=//input[@type='text']", "xpath:attributes"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-guest-registration-dialog/form/app-dialog-layout/div/section/div/div/div/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "LEI-129829"
+    }, {
+      "id": "0fb5aa38-c5b4-408a-bef6-1f088d3d9f38",
+      "comment": "Confirmação de user name",
+      "command": "click",
+      "target": "css=.p-3 > .btn",
+      "targets": [
+        ["css=.p-3 > .btn", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-guest-registration-dialog/form/app-dialog-layout/div/footer/button", "xpath:idRelative"],
+        ["xpath=//footer/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Continue')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "3cc1a76f-16ff-4b0c-a4e6-b0bfd368b4f8",
+      "comment": "Disparo",
+      "command": "click",
+      "target": "css=.d0dC4yb9mK0Wlo2N7owc > div",
+      "targets": [
+        ["css=.d0dC4yb9mK0Wlo2N7owc > div", "css:finder"],
+        ["xpath=//div[@id='slot-video']/span/span/div", "xpath:idRelative"],
+        ["xpath=//div/span/span/div", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "7f478ea8-dd19-4846-aff7-a08c9fd67f36",
+    "name": "UserStoryTest10",
+    "commands": [{
+      "id": "91eee128-be57-4988-807c-9c597633316d",
+      "comment": "Abrir página do jogo",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "52d127e8-166e-4e4d-96c1-93ef9565d1b6",
+      "comment": "Configuração da janela",
+      "command": "setWindowSize",
+      "target": "1380x692",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "efe8316c-6891-47fc-a8f1-cd878e6a4ae4",
+      "comment": "Seleção de uma posição de disparo",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "9f33093c-9a0e-4159-a85e-97acc65ea54e",
+      "comment": "Seleção de nova posição de disparo",
+      "command": "click",
+      "target": "css=.bg-secondary:nth-child(1)",
+      "targets": [
+        ["css=.bg-secondary:nth-child(1)", "css:finder"],
+        ["xpath=//app-player-timer/div/span", "xpath:position"],
+        ["xpath=//span[contains(.,'02:49')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "7d0930be-8cde-476c-8abc-a5fa199c9775",
+      "comment": "Sublinhar temporizador para evidenciar contagem do tempo",
+      "command": "click",
+      "target": "css=.text-white > .ng-star-inserted > span:nth-child(3)",
+      "targets": [
+        ["css=.text-white > .ng-star-inserted > span:nth-child(3)", "css:finder"],
+        ["xpath=//app-timer/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "74a753ec-3a09-4757-b5a8-2e3697a1411d",
+    "name": "UserStoryTest12",
+    "commands": [{
+      "id": "b44160b4-14a3-4fdb-b05f-50566304dc78",
+      "comment": "Abrir página do jogo",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "48e1a31f-1d4f-4b7b-a914-c2b99c4cb22b",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1001x692",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b3b3b9ad-1125-48e8-91a9-7d5a8e7010a9",
+      "comment": "Destacar nível",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "db4dde7d-260f-49b4-86ca-3790c359b203",
+      "comment": "Destacar reward",
+      "command": "click",
+      "target": "css=.scrollable-flex",
+      "targets": [
+        ["css=.scrollable-flex", "css:finder"],
+        ["xpath=//div[2]/div/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2b9675a1-6b8e-4779-b77e-98f05f4ebe86",
+      "comment": "Selecionar Play Again",
+      "command": "click",
+      "target": "css=.d-block > .text-center",
+      "targets": [
+        ["css=.d-block > .text-center", "css:finder"],
+        ["xpath=//app-re-match/div", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "0ef3fbc0-2561-4d39-9830-a053ab1fbd71",
+      "comment": "Selecionar Leave",
+      "command": "click",
+      "target": "css=.mt-3:nth-child(4)",
+      "targets": [
+        ["css=.mt-3:nth-child(4)", "css:finder"],
+        ["xpath=//div[2]/div/div/div/div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "e7febc9c-dfdb-491f-88de-525475279c57",
+    "name": "UserStoryTest18",
+    "commands": [{
+      "id": "37e98f08-ad4a-4648-b904-e4927e8c06e4",
+      "comment": "Abrir página do jogo",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "fda70468-3fd0-48f3-82f7-8a99588cf86c",
+      "comment": "Ir para a shop",
+      "command": "click",
+      "target": "css=.cdk-focused > .hide-if-collapsed",
+      "targets": [
+        ["css=.cdk-focused > .hide-if-collapsed", "css:finder"],
+        ["xpath=//ul[2]/li[2]/a/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Shop')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "b297bc61-c33c-411f-abad-cc9764d1d252",
+      "comment": "Selecionar coins",
+      "command": "click",
+      "target": "linkText=Coins",
+      "targets": [
+        ["linkText=Coins", "linkText"],
+        ["css=.box-shadow-1:nth-child(1) > .btn", "css:finder"],
+        ["xpath=(//a[contains(@href, '/en/shop/virtual-coins')])[2]", "xpath:href"],
+        ["xpath=//div/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Coins')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "fc5c4d9e-9553-4f41-ac3c-8e485bb60d63",
+      "comment": "Voltar à shop",
+      "command": "click",
+      "target": "css=.xng-breadcrumb-link",
+      "targets": [
+        ["css=.xng-breadcrumb-link", "css:finder"],
+        ["xpath=//a[contains(text(),'Shop')]", "xpath:link"],
+        ["xpath=(//a[contains(@href, '/en/shop')])[2]", "xpath:href"],
+        ["xpath=//ol/li/a", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "efa34082-8625-4740-bfdd-0782f0b3ab02",
+      "comment": "Selecionar avatares",
+      "command": "click",
+      "target": "css=.box-shadow-1:nth-child(2) .w-75",
+      "targets": [
+        ["css=.box-shadow-1:nth-child(2) .w-75", "css:finder"],
+        ["xpath=//img[@alt='Monsters']", "xpath:img"],
+        ["xpath=//div[2]/a/div/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "44a54806-edd7-4606-8fe7-a677a8c487d3",
+      "comment": "Comprei avatar",
+      "command": "click",
+      "target": "css=.h-100:nth-child(1) > .h-100 > app-shop-purchase-product-button > .btn",
+      "targets": [
+        ["css=.h-100:nth-child(1) > .h-100 > app-shop-purchase-product-button > .btn", "css:finder"],
+        ["xpath=//mat-tab-body[@id='mat-tab-group-serverApp0-content-0']/div/div/app-avatar-product/div/app-shop-purchase-product-button/button", "xpath:idRelative"],
+        ["xpath=//app-shop-purchase-product-button/button", "xpath:position"],
+        ["xpath=//button[contains(.,' 990')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "47ba38a1-39f8-4d31-b462-16f0b6494ccb",
+      "comment": "Confirmação",
+      "command": "click",
+      "target": "css=.btn-secondary:nth-child(2)",
+      "targets": [
+        ["css=.btn-secondary:nth-child(2)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-confirm-dialog/app-dialog-layout/div/footer/app-juicy-button[2]/button/span[2]", "xpath:idRelative"],
+        ["xpath=//app-juicy-button[2]/button/span[2]", "xpath:position"],
+        ["xpath=//span[contains(.,'Confirm')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "17230f33-4617-4da6-8a4c-1604c5f859bf",
+      "comment": "Voltar à shop",
+      "command": "click",
+      "target": "css=.xng-breadcrumb-link",
+      "targets": [
+        ["css=.xng-breadcrumb-link", "css:finder"],
+        ["xpath=//a[contains(text(),'Shop')]", "xpath:link"],
+        ["xpath=(//a[contains(@href, '/en/shop')])[2]", "xpath:href"],
+        ["xpath=//ol/li/a", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "4b77f7bd-3d92-49fa-be45-379f2fbcbdb6",
+      "comment": "Escolher emojis",
+      "command": "click",
+      "target": "css=.box-shadow-1:nth-child(3) .w-75",
+      "targets": [
+        ["css=.box-shadow-1:nth-child(3) .w-75", "css:finder"],
+        ["xpath=//img[@alt='Emojis']", "xpath:img"],
+        ["xpath=//div[3]/a/div/img", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "aff7e352-cdf9-48ad-ba6f-c10dbcc0117a",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["fb31836b-ea77-4657-a35f-6bce41f743cf"]
+  }],
+  "urls": [],
+  "plugins": []
+}
