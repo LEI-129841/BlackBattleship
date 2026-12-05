@@ -25,7 +25,7 @@ public class MainPageTest {
         driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-        driver.get("<https://www.jetbrains.com/>");
+        driver.get("https://www.jetbrains.com/");
 
         mainPage = new MainPage(driver);
         mainPage.closePopUp();
@@ -33,7 +33,9 @@ public class MainPageTest {
 
     @AfterEach
     public void tearDown() {
-        driver.quit();
+        if (driver != null) {
+            driver.quit();
+        }
     }
 
     @Test
