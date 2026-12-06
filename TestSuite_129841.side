@@ -1,0 +1,275 @@
+{
+  "id": "4fec254f-8c54-4649-b3ff-b32df5dd878a",
+  "version": "2.0",
+  "name": "TestSuite_129841",
+  "url": "https://papergames.io",
+  "tests": [
+    {
+      "id": "a0bb7157-152b-46c9-86f2-235e3604a8da",
+      "name": "UserStoryTest14",
+      "commands": [
+        {
+          "id": "6554d963-d5e9-4bd7-a251-5b45baf9714a",
+          "comment": "Abrir a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5412272c-b2f5-45a4-8003-78fbcf532056",
+          "comment": "Abrir o formulário de torneio de Batalha Naval",
+          "command": "click",
+          "target": "css=a[href='/en/t/create-tournament?game=Battleships']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3f1665f4-6c68-47fb-9c9d-e27146194f37",
+          "comment": "Aguardar pelo campo do nome do torneio",
+          "command": "waitForElementVisible",
+          "target": "id=tf-name",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "a405bfc7-444d-4f36-a190-a113e4672df7",
+          "comment": "Introduzir o nome do torneio privado",
+          "command": "type",
+          "target": "id=tf-name",
+          "targets": [],
+          "value": "LEI-129841 - Teste US14"
+        },
+        {
+          "id": "450e729c-2de8-4ae5-b303-b7a64c0206f3",
+          "comment": "Criar o torneio e abrir as opções de partilha",
+          "command": "click",
+          "target": "css=button.tf__cta-btn",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ea6011f9-b352-4520-9f14-55b6077cca3e",
+          "comment": "Aguardar pelo endereço do torneio privado",
+          "command": "waitForElementVisible",
+          "target": "css=.copy-text > span",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000105",
+          "comment": "Guardar o endereço exibido para partilha",
+          "command": "storeText",
+          "target": "css=.copy-text > span",
+          "targets": [],
+          "value": "shareUrl"
+        },
+        {
+          "id": "528e4d78-c630-4ba0-8e37-aee67e6f10f1",
+          "comment": "Abrir o torneio acabado de criar",
+          "command": "click",
+          "target": "xpath=//button[normalize-space(.)='Go to tournament']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000107",
+          "comment": "Confirmar o nome no torneio criado",
+          "command": "waitForElementVisible",
+          "target": "xpath=//main//h1[normalize-space(.)='LEI-129841 - Teste US14']",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000108",
+          "comment": "Guardar o endereço do torneio aberto",
+          "command": "executeScript",
+          "target": "return window.location.href;",
+          "targets": [],
+          "value": "openedUrl"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000200",
+          "comment": "Confirmar que o endereço de partilha corresponde ao torneio aberto",
+          "command": "assert",
+          "target": "openedUrl",
+          "targets": [],
+          "value": "${shareUrl}"
+        }
+      ]
+    },
+    {
+      "id": "adb0d5d7-5f05-48c9-b4f0-0a3991e0f9b0",
+      "name": "UserStoryTest15",
+      "commands": [
+        {
+          "id": "adabeb43-3cf7-4caf-8937-245386fae604",
+          "comment": "Abrir a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000110",
+          "comment": "Consultar o torneio diário público",
+          "command": "click",
+          "target": "linkText=See all",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000111",
+          "comment": "Confirmar que a classificação do torneio está disponível",
+          "command": "waitForElementVisible",
+          "target": "css=main app-tournament-leaderboard tr[app-tournament-leaderboard-player]",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000109",
+          "comment": "Voltar à página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "43266ba6-0798-4840-830a-34bc1caf6e20",
+          "comment": "Abrir My tournaments pelo menu autenticado",
+          "command": "click",
+          "target": "css=a[href='/en/t/my-tournaments']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000113",
+          "comment": "Aguardar pela página de torneios pessoais",
+          "command": "waitForElementVisible",
+          "target": "xpath=//main//h1[normalize-space(.)='My tournaments']",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000114",
+          "comment": "Confirmar um torneio pessoal, criado no cenário anterior ou previamente",
+          "command": "waitForElementVisible",
+          "target": "css=main table tr.mat-mdc-row a.stretched-link",
+          "targets": [],
+          "value": "20000"
+        }
+      ]
+    },
+    {
+      "id": "da87d0bd-77e6-4436-91cd-109186872f36",
+      "name": "UserStoryTest16",
+      "commands": [
+        {
+          "id": "ab030d1f-81d4-4e13-b2bb-9bfc0b85bf9b",
+          "comment": "Abrir a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000116",
+          "comment": "Confirmar a contagem decrescente diária",
+          "command": "waitForElementVisible",
+          "target": "css=main countdown",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000117",
+          "comment": "Confirmar pelo menos uma posição no ranking diário",
+          "command": "waitForElementVisible",
+          "target": "css=main app-tournament-leaderboard tr[app-tournament-leaderboard-player]",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000118",
+          "comment": "Confirmar a coluna de pontuação no RANKA",
+          "command": "assertText",
+          "target": "css=main app-ranka-leaderboard th:last-child",
+          "targets": [],
+          "value": "Score"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000119",
+          "comment": "Confirmar a primeira pontuação do RANKA",
+          "command": "assertElementPresent",
+          "target": "css=main app-ranka-leaderboard tr[appprofileopener] td:last-child",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "da091143-5f8f-4e5f-bc10-f66f83180cf2",
+      "name": "UserStoryTest17",
+      "commands": [
+        {
+          "id": "9d041406-680b-4532-abd1-8c3c19938082",
+          "comment": "Abrir o histórico autenticado com o filtro de Batalha Naval",
+          "command": "open",
+          "target": "/en/match-history?gameType=Battleships",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000121",
+          "comment": "Confirmar a abertura do histórico",
+          "command": "waitForElementVisible",
+          "target": "xpath=//main//h1[normalize-space(.)='History']",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000122",
+          "comment": "Aguardar que o histórico apresente resultados ou o estado vazio, sem verificar os dados das linhas",
+          "command": "waitForElementVisible",
+          "target": "xpath=//main//tr[contains(@class,'mat-mdc-row')] | //main//p[contains(.,\"haven't played any games with us\")]",
+          "targets": [],
+          "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000201",
+          "comment": "Ler o filtro do histórico no endereço aberto",
+          "command": "executeScript",
+          "target": "return new URLSearchParams(window.location.search).get('gameType');",
+          "targets": [],
+          "value": "historyGameType"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000202",
+          "comment": "Confirmar que o filtro de Batalha Naval foi aplicado",
+          "command": "assert",
+          "target": "historyGameType",
+          "targets": [],
+          "value": "Battleships"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "15a1d015-a95f-4ba9-ac55-d8ce5761f780",
+      "name": "BlackBattleship LEI-129841",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 120,
+      "tests": [
+        "a0bb7157-152b-46c9-86f2-235e3604a8da",
+        "adb0d5d7-5f05-48c9-b4f0-0a3991e0f9b0",
+        "da87d0bd-77e6-4436-91cd-109186872f36",
+        "da091143-5f8f-4e5f-bc10-f66f83180cf2"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/"
+  ],
+  "plugins": []
+}

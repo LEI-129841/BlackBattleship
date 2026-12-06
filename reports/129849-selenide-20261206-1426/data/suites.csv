@@ -1,0 +1,5 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","10373","US4 - Jogador cria um link de convite para jogar com um amigo","","2026-12-06","passed","2026-12-06","","testsuite_129849.tests.UserStory4SelenideTest","testsuite_129849.tests.UserStory4SelenideTest","playerCanCreateInviteLink"
+"","5712","US1 - Visitante acede à página da Batalha Naval e vê as opções de jogo","","2026-12-06","passed","2026-12-06","","testsuite_129849.tests.UserStory1SelenideTest","testsuite_129849.tests.UserStory1SelenideTest","visitorCanOpenBattleshipPage"
+"","12101","US11 - Jogador desiste de um jogo contra o robô","","2026-12-06","passed","2026-12-06","","testsuite_129849.tests.UserStory11SelenideTest","testsuite_129849.tests.UserStory11SelenideTest","playerCanResignGame"
+"","14555","US3 - Jogador inicia um jogo contra o robô","","2026-12-06","passed","2026-12-06","","testsuite_129849.tests.UserStory3SelenideTest","testsuite_129849.tests.UserStory3SelenideTest","playerCanStartGameAgainstRobot"
