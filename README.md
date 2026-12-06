@@ -42,7 +42,9 @@ Testes de caixa-preta e aceitação de sistemas de software.
 
 Os cenários `UserStoryTest14` a `UserStoryTest17` estão em `TestSuite_129841.side`. Para os executar no Selenium IDE, abre o ficheiro, inicia sessão no Papergames no mesmo navegador e fecha o aviso de consentimento, se aparecer. A US14 cria um torneio privado de teste. A US15 no Selenium IDE pressupõe que a conta tem um torneio pessoal, por exemplo o que foi criado pela US14.
 
-O ficheiro SIDE foi gerado programaticamente e executado no Chrome com o runner oficial do Selenium IDE, `selenium-side-runner` 4.0.13. Os quatro cenários passaram. Na US14, `assert` compara a variável `openedUrl` com o endereço de partilha guardado em `shareUrl`. A suite executa os cenários em série, com uma sessão WebDriver por cenário e o mesmo perfil Chrome autenticado. [Documentação do comando assert](https://www.selenium.dev/selenium-ide/docs/en/api/commands#assert)
+O ficheiro SIDE usa como base a gravação manual feita no Selenium IDE para Firefox. O projeto e os quatro testes conservam os identificadores da gravação. Os passos foram ajustados para usar localizadores estáveis e manter as verificações de aceitação da versão anterior. Na US14, `assert` compara a variável `openedUrl` com o endereço de partilha guardado em `shareUrl`. A suite executa os cenários em série, com uma sessão WebDriver por cenário e o mesmo perfil Chrome autenticado. [Documentação do comando assert](https://www.selenium.dev/selenium-ide/docs/en/api/commands#assert)
+
+A execução do ficheiro final no Chrome com `selenium-side-runner` 4.0.13 registou quatro cenários aprovados, zero falhas e zero ignorados.
 
 Para a suite WebDriver, abre o PowerShell na raiz do projeto e usa um perfil de Chrome dedicado a estes testes.
 
