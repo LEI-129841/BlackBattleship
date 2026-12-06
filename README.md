@@ -141,5 +141,4 @@ No IntelliJ, depois de configurar o perfil uma vez, pode clicar com o botão dir
 
 O relatório Allure atualizado dos quatro testes Selenide encontra-se em `reports/129870-selenide`. O US9 atual verifica a seleção de uma arma especial; não confirma a recolha de presentes, pois esse comportamento ainda não está coberto pelo teste.
 
-## Relatórios Allure
-*(Espaço reservado para evidências e links dos relatórios gerados com o Allure Framework).*
+
