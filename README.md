@@ -42,6 +42,8 @@ Testes de caixa-preta e aceitação de sistemas de software.
 
 Os cenários `UserStoryTest14` a `UserStoryTest17` estão em `TestSuite_129841.side`. Para os executar no Selenium IDE, abre o ficheiro, inicia sessão no Papergames no mesmo navegador e fecha o aviso de consentimento, se aparecer. A US14 cria um torneio privado de teste. A US15 no Selenium IDE pressupõe que a conta tem um torneio pessoal, por exemplo o que foi criado pela US14.
 
+O ficheiro SIDE foi gerado programaticamente e executado no Chrome com o runner oficial do Selenium IDE, `selenium-side-runner` 4.0.13. Os quatro cenários passaram. Na US14, `assert` compara a variável `openedUrl` com o endereço de partilha guardado em `shareUrl`. A suite executa os cenários em série, com uma sessão WebDriver por cenário e o mesmo perfil Chrome autenticado. [Documentação do comando assert](https://www.selenium.dev/selenium-ide/docs/en/api/commands#assert)
+
 Para a suite WebDriver, abre o PowerShell na raiz do projeto e usa um perfil de Chrome dedicado a estes testes.
 
 ```powershell
@@ -49,7 +51,7 @@ $perfilPapergames = Join-Path (Get-Location) 'target\papergames-chrome-profile'
 .\mvnw.cmd '-Dtest=UserStory14Test,UserStory15Test,UserStory16Test,UserStory17Test' "-Dpapergames.chrome.profile=$perfilPapergames" '-Dpapergames.login.seconds=180' test
 ```
 
-Inicia sessão na janela do Chrome que os testes abrem. Usa o nickname `LEI-129841` na conta de teste. A US17 verifica as partidas apresentadas ou a mensagem de histórico vazio. Para verificar resultados anteriores, usa uma conta com partidas de Batalha Naval registadas. Consulta os totais em `target/surefire-reports`, já que o POM permite que o Maven termine com sucesso mesmo quando um teste falha.
+Inicia sessão na janela do Chrome que os testes abrem. Usa o nickname `LEI-129841` na conta de teste. A US17 confirma a navegação até ao histórico e o filtro de Batalha Naval no URL. A conta utilizada apresentou o estado de histórico vazio. Esta validação não verifica o conteúdo de linhas de partidas anteriores, como o adversário, o resultado ou a data. Consulta os totais em `target/surefire-reports`, já que o POM permite que o Maven termine com sucesso mesmo quando um teste falha.
 
 ## Automação com Selenide
 *(Espaço reservado para documentação dos testes migrados para Selenide na Parte 2).*

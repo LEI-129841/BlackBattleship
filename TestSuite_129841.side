@@ -212,11 +212,27 @@
         },
         {
           "id": "12984100-0000-4000-8000-000000000122",
-          "comment": "Confirmar linhas de partidas ou a mensagem de histórico vazio",
+          "comment": "Aguardar que o histórico apresente resultados ou o estado vazio, sem verificar os dados das linhas",
           "command": "waitForElementVisible",
           "target": "xpath=//main//tr[contains(@class,'mat-mdc-row')] | //main//p[contains(.,\"haven't played any games with us\")]",
           "targets": [],
           "value": "20000"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000201",
+          "comment": "Ler o filtro do histórico no endereço aberto",
+          "command": "executeScript",
+          "target": "return new URLSearchParams(window.location.search).get('gameType');",
+          "targets": [],
+          "value": "historyGameType"
+        },
+        {
+          "id": "12984100-0000-4000-8000-000000000202",
+          "comment": "Confirmar que o filtro de Batalha Naval foi aplicado",
+          "command": "assert",
+          "target": "historyGameType",
+          "targets": [],
+          "value": "Battleships"
         }
       ]
     }
@@ -225,7 +241,7 @@
     {
       "id": "12984100-0000-4000-8000-000000000002",
       "name": "BlackBattleship LEI-129841",
-      "persistSession": true,
+      "persistSession": false,
       "parallel": false,
       "timeout": 120,
       "tests": [
