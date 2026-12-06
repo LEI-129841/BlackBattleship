@@ -12,7 +12,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 
 import static com.codeborne.selenide.Condition.exist;
 
-abstract class PapergamesSelenide {
+public abstract class PapergamesSelenide {
     private static final String LISTENER = "allure-papergames-129841";
     protected SelenideDriver browser;
 
