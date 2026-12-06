@@ -39,6 +39,30 @@ Testes de caixa-preta e aceitação de sistemas de software.
 ## Testes de aceitação com Selenium
 *(Espaço reservado para documentação dos testes desenvolvidos com Selenium WebDriver na Parte 1 e Parte B).*
 
+### Suite de Batalha Naval do aluno 129829
+
+**Parte 1 – Selenium IDE e Selenium WebDriver**
+
+Os cenários `UserStoryTest7`, `UserStoryTest10`, `UserStoryTest12` e `UserStoryTest18` estão gravados em `TestSuite_129829.side`, com a descrição dos passos de execução. Para os executar no Selenium IDE, basta abrir o ficheiro e iniciar a execução da suite.
+
+A versão Selenium WebDriver segue a arquitetura *Page Object Model* (POM). As *Page Object Classes* (`ShopPage`, etc.) encontram-se no pacote `iscteiul.ista.blackbattleship.testsuite_129829.pages` e as *Page Test Classes* (`UserStoryTest7`, `UserStoryTest10`, `UserStoryTest12` e `UserStoryTest18`) no pacote `iscteiul.ista.blackbattleship.testsuite_129829.tests`.
+
+| User story | Cenário verificado |
+|------------|--------------------|
+| US7 | Permite disparar sobre a grelha do adversário, alternando a vez de jogo e mantendo a jogada após acerto. |
+| US10 | Exibe e valida o temporizador de cada jogador durante a partida, destacando o jogador ativo. |
+| US12 | Apresenta o ecrã final do jogo com o nível, a experiência e a recompensa em moedas, disponibilizando os botões "Play again" e "Leave room". |
+| US18 | Permite aceder à loja (`/en/shop`) e valida o carregamento das diferentes categorias de itens (avatares, emojis, moedas). |
+
+**Parte 2 – Selenide e Allure Report**
+
+A suite Selenide está implementada no pacote `testsuite_129829`. Os testes utilizam a classe base `PapergamesSelenide`, garantindo a gestão automática do ciclo de vida do *WebDriver* e o fecho de avisos de consentimento/cookies.
+
+Para executar a suite completa de testes no terminal na raiz do projeto:
+
+```bash
+./mvnw '-Dtest=testsuite_129829/**/*Test' test
+
 ### Suite de Batalha Naval do aluno 129841
 
 Os cenários `UserStoryTest14` a `UserStoryTest17` estão em `TestSuite_129841.side`. Para os executar no Selenium IDE, abre o ficheiro, inicia sessão no Papergames no mesmo navegador e fecha o aviso de consentimento, se aparecer. A US14 cria um torneio privado de teste. A US15 no Selenium IDE pressupõe que a conta tem um torneio pessoal, por exemplo o que foi criado pela US14.
