@@ -12,7 +12,7 @@ Testes de caixa-preta e aceitação de sistemas de software.
 | 129870 | Vasco Guedes |
 | 129849 | Duarte Pereira |
 | 129829 | Rodrigo Miguel Marques da Cruz |
-| XXXXXX | Nome do Colega |
+| 129841 | Manuel Lopes |
 
 ## Scrum Product Backlog
 
