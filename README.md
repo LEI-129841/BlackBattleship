@@ -55,8 +55,3 @@ $perfilPapergames = Join-Path (Get-Location) 'target\papergames-chrome-profile'
 
 Inicia sessão na janela do Chrome que os testes abrem. Usa o nickname `LEI-129841` na conta de teste. A US17 confirma a navegação até ao histórico e o filtro de Batalha Naval no URL. A conta utilizada apresentou o estado de histórico vazio. Esta validação não verifica o conteúdo de linhas de partidas anteriores, como o adversário, o resultado ou a data. Consulta os totais em `target/surefire-reports`, já que o POM permite que o Maven termine com sucesso mesmo quando um teste falha.
 
-## Automação com Selenide
-*(Espaço reservado para documentação dos testes migrados para Selenide na Parte 2).*
-
-## Relatórios Allure
-*(Espaço reservado para evidências e links dos relatórios gerados com o Allure Framework).*
