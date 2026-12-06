@@ -10,7 +10,7 @@ Testes de caixa-preta e aceitação de sistemas de software.
 | Número | Nome |
 |--------|------|
 | 129870 | Vasco Guedes |
-| XXXXXX | Nome do Colega |
+| 129849 | Duarte Pereira |
 | XXXXXX | Nome do Colega |
 
 ## Scrum Product Backlog
@@ -54,6 +54,41 @@ $perfilPapergames = Join-Path (Get-Location) 'target\papergames-chrome-profile'
 ```
 
 Inicia sessão na janela do Chrome que os testes abrem. Usa o nickname `LEI-129841` na conta de teste. A US17 confirma a navegação até ao histórico e o filtro de Batalha Naval no URL. A conta utilizada apresentou o estado de histórico vazio. Esta validação não verifica o conteúdo de linhas de partidas anteriores, como o adversário, o resultado ou a data. Consulta os totais em `target/surefire-reports`, já que o POM permite que o Maven termine com sucesso mesmo quando um teste falha.
+
+### Suite de Batalha Naval do aluno 129849
+
+**Parte 1 – Selenium IDE e Selenium WebDriver**
+
+Os cenários `UserStoryTest1`, `UserStoryTest3`, `UserStoryTest4` e `UserStoryTest11` estão gravados em `TestSuite_129849.side`, com uma descrição em cada passo. Para os executar no Selenium IDE, abre o ficheiro e corre a suite. Os testes usam localizadores estáveis (texto dos botões, `alt` das imagens) e esperas explícitas (`wait for element visible`) antes das verificações.
+
+A versão Selenium WebDriver segue o padrão *Page Object Model*. As *Page Object Classes* (`UserStory1`, `UserStory3`, `UserStory4` e `UserStory11`) estão em `src/main/java/iscteiul/ista/blackbattleship`, e as *Page Test Classes* (`UserStory1Test`, `UserStory3Test`, `UserStory4Test` e `UserStory11Test`) estão em `src/test/java/iscteiul/ista/blackbattleship`.
+
+| User story | Cenário verificado |
+|------------|--------------------|
+| US1 | A página da Batalha Naval abre a partir da página inicial e mostra o título e os botões "Play with a friend", "Play vs robot" e "Play online". |
+| US3 | "Play vs robot" abre uma sala de jogo (`/r/...`) contra o "Paper Man", com o tabuleiro "Your boats". |
+| US4 | "Play with a friend" gera um link de convite e mostra "Share this link with a friend". |
+| US11 | Depois do primeiro disparo, "Resign" pede confirmação e, ao confirmar, o jogo termina e volta à página da Batalha Naval. |
+
+**Parte 2 – Selenide e Allure Report**
+
+A suite Selenide está no pacote `testsuite_129849`. As páginas-objeto estão em `testsuite_129849.pages`: a classe base `PapergamesPage` e as classes `UserStory1`, `UserStory3`, `UserStory4` e `UserStory11`, com *Page Factory* (`@FindBy`). As classes de teste estão em `testsuite_129849.tests`.
+
+Os testes correm num Chrome sem sessão iniciada (convidado). A classe base fecha a janela de consentimento de cookies, se aparecer, e preenche o nickname pedido a convidados ("Who are you?"). Por isso, não é preciso iniciar sessão nem preparar um perfil de Chrome.
+
+Para executar a suite, abre o terminal na raiz do projeto:
+
+```bash
+./mvnw '-Dtest=testsuite_129849/**/*Test' test
+```
+
+Para gerar o relatório Allure a partir dos resultados em `target/allure-results`:
+
+```bash
+.allure/allure-2.30.0/bin/allure generate target/allure-results -o target/allure-report --clean
+```
+
+O relatório da execução entregue (4 testes, 100% aprovados) está em `reports/129849-selenide-20261206-1426`.
 
 ### Suite de Batalha Naval do aluno 129870
 
