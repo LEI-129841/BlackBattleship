@@ -10,8 +10,9 @@ Testes de caixa-preta e aceitação de sistemas de software.
 | Número | Nome |
 |--------|------|
 | 129870 | Vasco Guedes |
-| XXXXXX | Nome do Colega |
-| XXXXXX | Nome do Colega |
+| 129849 | Duarte Pereira |
+| 129829 | Rodrigo Miguel Marques da Cruz |
+| 129841 | Manuel Lopes |
 
 ## Scrum Product Backlog
 
@@ -38,8 +39,94 @@ Testes de caixa-preta e aceitação de sistemas de software.
 ## Testes de aceitação com Selenium
 *(Espaço reservado para documentação dos testes desenvolvidos com Selenium WebDriver na Parte 1 e Parte B).*
 
-## Automação com Selenide
-*(Espaço reservado para documentação dos testes migrados para Selenide na Parte 2).*
+### Suite de Batalha Naval do aluno 129829
+
+**Parte 1 – Selenium IDE e Selenium WebDriver**
+
+Os cenários `UserStoryTest7`, `UserStoryTest10`, `UserStoryTest12` e `UserStoryTest18` estão gravados em `TestSuite_129829.side`, com a descrição dos passos de execução. Para os executar no Selenium IDE, basta abrir o ficheiro e iniciar a execução da suite.
+
+A versão Selenium WebDriver segue a arquitetura *Page Object Model* (POM). As *Page Object Classes* (`ShopPage`, etc.) encontram-se no pacote `iscteiul.ista.blackbattleship.testsuite_129829.pages` e as *Page Test Classes* (`UserStoryTest7`, `UserStoryTest10`, `UserStoryTest12` e `UserStoryTest18`) no pacote `iscteiul.ista.blackbattleship.testsuite_129829.tests`.
+
+| User story | Cenário verificado |
+|------------|--------------------|
+| US7 | Permite disparar sobre a grelha do adversário, alternando a vez de jogo e mantendo a jogada após acerto. |
+| US10 | Exibe e valida o temporizador de cada jogador durante a partida, destacando o jogador ativo. |
+| US12 | Apresenta o ecrã final do jogo com o nível, a experiência e a recompensa em moedas, disponibilizando os botões "Play again" e "Leave room". |
+| US18 | Permite aceder à loja (`/en/shop`) e valida o carregamento das diferentes categorias de itens (avatares, emojis, moedas). |
+
+**Parte 2 – Selenide e Allure Report**
+
+A suite Selenide está implementada no pacote `testsuite_129829`. Os testes utilizam a classe base `PapergamesSelenide`, garantindo a gestão automática do ciclo de vida do *WebDriver* e o fecho de avisos de consentimento/cookies.
+
+Para executar a suite completa de testes no terminal na raiz do projeto:
+
+```bash
+./mvnw '-Dtest=testsuite_129829/**/*Test' test
+
+### Suite de Batalha Naval do aluno 129841
+
+Os cenários `UserStoryTest14` a `UserStoryTest17` estão em `TestSuite_129841.side`. Para os executar no Selenium IDE, abre o ficheiro, inicia sessão no Papergames no mesmo navegador e fecha o aviso de consentimento, se aparecer. A US14 cria um torneio privado de teste. A US15 no Selenium IDE pressupõe que a conta tem um torneio pessoal, por exemplo o que foi criado pela US14.
+
+O ficheiro SIDE usa como base a gravação manual feita no Selenium IDE para Firefox. O projeto e os quatro testes conservam os identificadores da gravação. Os passos foram ajustados para usar localizadores estáveis e manter as verificações de aceitação da versão anterior. Na US14, `assert` compara a variável `openedUrl` com o endereço de partilha guardado em `shareUrl`. A suite executa os cenários em série, com uma sessão WebDriver por cenário e o mesmo perfil Chrome autenticado. [Documentação do comando assert](https://www.selenium.dev/selenium-ide/docs/en/api/commands#assert)
+
+A execução do ficheiro final no Chrome com `selenium-side-runner` 4.0.13 registou quatro cenários aprovados, zero falhas e zero ignorados.
+
+Para a suite WebDriver, abre o PowerShell na raiz do projeto e usa um perfil de Chrome dedicado a estes testes.
+
+```powershell
+$perfilPapergames = Join-Path (Get-Location) 'target\papergames-chrome-profile'
+.\mvnw.cmd '-Dtest=UserStory14Test,UserStory15Test,UserStory16Test,UserStory17Test' "-Dpapergames.chrome.profile=$perfilPapergames" '-Dpapergames.login.seconds=180' test
+```
+
+Inicia sessão na janela do Chrome que os testes abrem. Usa o nickname `LEI-129841` na conta de teste. A US17 confirma a navegação até ao histórico e o filtro de Batalha Naval no URL. A conta utilizada apresentou o estado de histórico vazio. Esta validação não verifica o conteúdo de linhas de partidas anteriores, como o adversário, o resultado ou a data. Consulta os totais em `target/surefire-reports`, já que o POM permite que o Maven termine com sucesso mesmo quando um teste falha.
+
+### Suite de Batalha Naval do aluno 129849
+
+**Parte 1 – Selenium IDE e Selenium WebDriver**
+
+Os cenários `UserStoryTest1`, `UserStoryTest3`, `UserStoryTest4` e `UserStoryTest11` estão gravados em `TestSuite_129849.side`, com uma descrição em cada passo. Para os executar no Selenium IDE, abre o ficheiro e corre a suite. Os testes usam localizadores estáveis (texto dos botões, `alt` das imagens) e esperas explícitas (`wait for element visible`) antes das verificações.
+
+A versão Selenium WebDriver segue o padrão *Page Object Model*. As *Page Object Classes* (`UserStory1`, `UserStory3`, `UserStory4` e `UserStory11`) estão em `src/main/java/iscteiul/ista/blackbattleship`, e as *Page Test Classes* (`UserStory1Test`, `UserStory3Test`, `UserStory4Test` e `UserStory11Test`) estão em `src/test/java/iscteiul/ista/blackbattleship`.
+
+| User story | Cenário verificado |
+|------------|--------------------|
+| US1 | A página da Batalha Naval abre a partir da página inicial e mostra o título e os botões "Play with a friend", "Play vs robot" e "Play online". |
+| US3 | "Play vs robot" abre uma sala de jogo (`/r/...`) contra o "Paper Man", com o tabuleiro "Your boats". |
+| US4 | "Play with a friend" gera um link de convite e mostra "Share this link with a friend". |
+| US11 | Depois do primeiro disparo, "Resign" pede confirmação e, ao confirmar, o jogo termina e volta à página da Batalha Naval. |
+
+**Parte 2 – Selenide e Allure Report**
+
+A suite Selenide está no pacote `testsuite_129849`. As páginas-objeto estão em `testsuite_129849.pages`: a classe base `PapergamesPage` e as classes `UserStory1`, `UserStory3`, `UserStory4` e `UserStory11`, com *Page Factory* (`@FindBy`). As classes de teste estão em `testsuite_129849.tests`.
+
+Os testes correm num Chrome sem sessão iniciada (convidado). A classe base fecha a janela de consentimento de cookies, se aparecer, e preenche o nickname pedido a convidados ("Who are you?"). Por isso, não é preciso iniciar sessão nem preparar um perfil de Chrome.
+
+Para executar a suite, abre o terminal na raiz do projeto:
+
+```bash
+./mvnw '-Dtest=testsuite_129849/**/*Test' test
+```
+
+Para gerar o relatório Allure a partir dos resultados em `target/allure-results`:
+
+```bash
+.allure/allure-2.30.0/bin/allure generate target/allure-results -o target/allure-report --clean
+```
+
+O relatório da execução entregue (4 testes, 100% aprovados) está em `reports/129849-selenide-20261206-1426`.
+
+### Suite de Batalha Naval do aluno 129870
+
+Os cenários `UserStory2Test`, `UserStory6Test`, `UserStory8Test` e `UserStory9Test` estão implementados no pacote `testsuite_129870` (com os respetivos *Page Objects* em `testsuite_129870.pages` e as classes de teste em `testsuite_129870.tests`). Para os executar no Selenium IDE (Parte 1), abre o ficheiro `.side` correspondente, inicia sessão no Papergames no mesmo navegador e fecha o aviso de consentimento, se aparecer.
+
+Os testes foram estruturados seguindo o padrão *Page Object Model* com Selenide e JUnit 5, utilizando localizadores estáveis e esperas explícitas para validar os fluxos de aceitação definidos nas respetivas histórias de utilizador. A suíte executa os cenários em série, recorrendo a um perfil de Chrome autenticado para manter a sessão ativa entre execuções.
+
+Para executar a suíte Selenide/WebDriver (Parte 2), abre o PowerShell na raiz do projeto e utiliza um perfil de Chrome dedicado a estes testes:
+
+```powershell
+$perfilPapergames = Join-Path (Get-Location) 'target\papergames-chrome-profile'
+.\mvnw.cmd '-Dtest=UserStory2Test,UserStory6Test,UserStory8Test,UserStory9Test' "-Dpapergames.chrome.profile=$perfilPapergames" test
+Inicia sessão na janela do Chrome que os testes abrem utilizando o nickname LEI-129870 na conta de teste. Para gerar e consultar os relatórios detalhados da execução com o Allure Report, executa:
 
 Os testes da pasta `testsuite_129870` requerem uma sessão iniciada num perfil Chrome dedicado (as versões recentes do Chrome não permitem ao Selenium controlar diretamente o perfil normal). Abra esse perfil uma vez, aceite os cookies e inicie sessão no Papergames:
 
