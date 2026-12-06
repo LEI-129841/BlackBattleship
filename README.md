@@ -11,6 +11,7 @@ Testes de caixa-preta e aceitação de sistemas de software.
 |--------|------|
 | 129870 | Vasco Guedes |
 | 129849 | Duarte Pereira |
+| 129829 | Rodrigo Miguel Marques da Cruz |
 | XXXXXX | Nome do Colega |
 
 ## Scrum Product Backlog
@@ -115,9 +116,3 @@ $profile = "$env:USERPROFILE\ChromeProfiles\papergames-129870"
 No IntelliJ, depois de configurar o perfil uma vez, pode clicar com o botão direito na pasta `testsuite_129870` e escolher **Run 'All Tests'**. Os testes detetam automaticamente o perfil em `~/ChromeProfiles/papergames-129870`; se o guardar noutro local, configure `-Dpapergames.chrome.profile=<caminho>` na configuração de execução. Feche a janela Chrome desse perfil antes de correr os testes. Uma legenda no topo da janela indica o teste e a ação em curso; entre ações importantes há uma pausa de 2 segundos para ser possível acompanhar. Para alterar esse intervalo, configure `-Dpapergames.step.delay.ms=<milissegundos>` na execução. Se surgir novamente o diálogo de cookies ou de início de sessão, o teste aguarda até 120 segundos por uma ação manual. Sem um perfil configurado, estes testes são ignorados.
 
 O relatório Allure atualizado dos quatro testes Selenide encontra-se em `reports/129870-selenide`. O US9 atual verifica a seleção de uma arma especial; não confirma a recolha de presentes, pois esse comportamento ainda não está coberto pelo teste.
-
-## Relatórios Allure
-*(Espaço reservado para evidências e links dos relatórios gerados com o Allure Framework).*
-PowerShell
-.\mvnw.cmd allure:report
-Os resultados brutos ficam disponíveis em target/surefire-reports e target/allure-results, encontrando-se o relatório HTML consolidado guardado na diretoria reports/129870-selenide
