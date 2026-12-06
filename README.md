@@ -55,3 +55,19 @@ $perfilPapergames = Join-Path (Get-Location) 'target\papergames-chrome-profile'
 
 Inicia sessão na janela do Chrome que os testes abrem. Usa o nickname `LEI-129841` na conta de teste. A US17 confirma a navegação até ao histórico e o filtro de Batalha Naval no URL. A conta utilizada apresentou o estado de histórico vazio. Esta validação não verifica o conteúdo de linhas de partidas anteriores, como o adversário, o resultado ou a data. Consulta os totais em `target/surefire-reports`, já que o POM permite que o Maven termine com sucesso mesmo quando um teste falha.
 
+### Suite de Batalha Naval do aluno 129870
+
+Os cenários `UserStory2Test`, `UserStory6Test`, `UserStory8Test` e `UserStory9Test` estão implementados no pacote `testsuite_129870` (com os respetivos *Page Objects* em `testsuite_129870.pages` e as classes de teste em `testsuite_129870.tests`). Para os executar no Selenium IDE (Parte 1), abre o ficheiro `.side` correspondente, inicia sessão no Papergames no mesmo navegador e fecha o aviso de consentimento, se aparecer.
+
+Os testes foram estruturados seguindo o padrão *Page Object Model* com Selenide e JUnit 5, utilizando localizadores estáveis e esperas explícitas para validar os fluxos de aceitação definidos nas respetivas histórias de utilizador. A suíte executa os cenários em série, recorrendo a um perfil de Chrome autenticado para manter a sessão ativa entre execuções.
+
+Para executar a suíte Selenide/WebDriver (Parte 2), abre o PowerShell na raiz do projeto e utiliza um perfil de Chrome dedicado a estes testes:
+
+```powershell
+$perfilPapergames = Join-Path (Get-Location) 'target\papergames-chrome-profile'
+.\mvnw.cmd '-Dtest=UserStory2Test,UserStory6Test,UserStory8Test,UserStory9Test' "-Dpapergames.chrome.profile=$perfilPapergames" test
+Inicia sessão na janela do Chrome que os testes abrem utilizando o nickname LEI-129870 na conta de teste. Para gerar e consultar os relatórios detalhados da execução com o Allure Report, executa:
+
+PowerShell
+.\mvnw.cmd allure:report
+Os resultados brutos ficam disponíveis em target/surefire-reports e target/allure-results, encontrando-se o relatório HTML consolidado guardado na diretoria reports/129870-selenide
