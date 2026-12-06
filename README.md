@@ -1,6 +1,6 @@
 # BlackBattleship
 
-> **Vídeo de Demonstração:** [Inserir Link do YouTube aqui]
+> **Vídeo de Demonstração:** https://youtu.be/feXkfqUh5TE
 
 ## Engenharia de Software — Ficha Laboratorial 5
 Testes de caixa-preta e aceitação de sistemas de software.
