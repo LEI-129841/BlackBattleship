@@ -16,6 +16,11 @@
         <junit.version>5.11.3</junit.version>
         <aspectj.version>1.9.24</aspectj.version>
         <allure.version>2.29.0</allure.version>
+        <sonar.organization>lei-129841</sonar.organization>
+
+<sonar.projectKey>LEI-129841_BlackBattleship</sonar.projectKey>
+
+<sonar.host.url>https://sonarcloud.io</sonar.host.url>
     </properties>
 
     <dependencies>
@@ -75,7 +80,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
-                    <testFailureIgnore>true</testFailureIgnore>
+                    <testFailureIgnore>false</testFailureIgnore>
                     <argLine>
                         -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
                     </argLine>
