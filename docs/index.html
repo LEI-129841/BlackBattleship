@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="blackbattleship-portal">
+<title>BlackBattleship | Documentation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    padding: 65px 20px;
+    text-align: center;
+    background: linear-gradient(120deg, #10243d, #17466c);
+    border-bottom: 1px solid #334155;
+}
+
+header h1 {
+    font-size: clamp(32px, 6vw, 56px);
+    margin: 0;
+    color: white;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+nav a {
+    padding: 10px 20px;
+    background: #1d4ed8;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background: #2563eb;
+}
+
+main {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 28px;
+    background: #1e293b;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+    color: #93c5fd;
+}
+
+h2 {
+    border-bottom: 1px solid #475569;
+    padding-bottom: 12px;
+}
+
+a {
+    color: #60a5fa;
+}
+
+table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #475569;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #172554;
+}
+
+tr:nth-child(even) {
+    background: #243248;
+}
+
+pre {
+    background: #0b1120;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+code {
+    color: #93c5fd;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+    main {
+        margin: 12px;
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+<header>
+    <h1>BlackBattleship</h1>
+    <p>Software Engineering · ISCTE-IUL</p>
+    <p>Automated Software Testing & CI/CD</p>
+
+    <nav>
+        <a href="apidocs/index.html">Javadoc</a>
+        <a href="maven.html">Maven Reports</a>
+        <a href="https://github.com/LEI-129841/BlackBattleship">
+            GitHub
+        </a>
+        <a href="https://youtu.be/feXkfqUh5TE">
+            Demonstration
+        </a>
+    </nav>
+</header>
+
+<main>
+<h1 id="blackbattleship">BlackBattleship</h1>
+<blockquote>
+<p><strong>Vídeo de Demonstração:</strong> https://youtu.be/feXkfqUh5TE</p>
+</blockquote>
+<h2 id="engenharia-de-software-ficha-laboratorial-5">Engenharia de Software — Ficha Laboratorial 5</h2>
+<p>Testes de caixa-preta e aceitação de sistemas de software.</p>
+<h2 id="membros-do-grupo">Membros do grupo</h2>
+<table>
+<thead>
+<tr>
+<th>Número</th>
+<th>Nome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>129870</td>
+<td>Vasco Guedes</td>
+</tr>
+<tr>
+<td>129849</td>
+<td>Duarte Pereira</td>
+</tr>
+<tr>
+<td>129829</td>
+<td>Rodrigo Miguel Marques da Cruz</td>
+</tr>
+<tr>
+<td>129841</td>
+<td>Manuel Lopes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scrum-product-backlog">Scrum Product Backlog</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>User Story</th>
+<th>Critérios de aceitação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US1</td>
+<td>Como <strong>visitante</strong>, quero aceder à página da Batalha Naval sem criar conta, para poder jogar de imediato.</td>
+<td>A página <code>/en/battleship</code> abre e mostra as opções de jogo.</td>
+</tr>
+<tr>
+<td>US2</td>
+<td>Como <strong>jogador</strong>, quero definir o meu nickname, para ser identificado pelos adversários.</td>
+<td>O nickname escolhido aparece no cabeçalho do jogo.</td>
+</tr>
+<tr>
+<td>US3</td>
+<td>Como <strong>jogador</strong>, quero jogar contra o robô, para poder jogar a qualquer hora sem adversário humano.</td>
+<td>Ao clicar em "Play vs robot" inicia-se um jogo contra "Paper Man".</td>
+</tr>
+<tr>
+<td>US4</td>
+<td>Como <strong>jogador</strong>, quero criar um link de jogo para um amigo, para jogarmos juntos sem registo.</td>
+<td>É gerado um link partilhável <code>/en/r/...</code>.</td>
+</tr>
+<tr>
+<td>US5</td>
+<td>Como <strong>jogador</strong>, quero ser emparelhado com um adversário aleatório online, para jogar contra outras pessoas.</td>
+<td>"Play online" coloca o jogador em espera/emparelhamento.</td>
+</tr>
+<tr>
+<td>US6</td>
+<td>Como <strong>jogador</strong>, quero que os meus 5 navios (5, 4, 3, 3 e 2 quadrículas) sejam colocados automaticamente numa grelha 10x10, para começar a jogar rapidamente.</td>
+<td>O tabuleiro "Your boats" mostra 5 navios.</td>
+</tr>
+<tr>
+<td>US7</td>
+<td>Como <strong>jogador</strong>, quero disparar sobre a grelha do adversário, alternando a vez, e voltar a jogar quando acerto.</td>
+<td>Um disparo mostra fogo (acerto) ou água (falha); após acerto mantém-se a vez.</td>
+</tr>
+<tr>
+<td>US8</td>
+<td>Como <strong>jogador</strong>, quero usar armas especiais (míssil grande, chuva de mísseis, míssil nuclear), para atingir várias quadrículas de uma vez.</td>
+<td>As armas aparecem com contador de utilizações e diminuem ao serem usadas.</td>
+</tr>
+<tr>
+<td>US9</td>
+<td>Como <strong>jogador</strong>, quero apanhar presentes que surgem no tabuleiro, para ganhar armas extra.</td>
+<td>Acertar num presente incrementa o contador da arma correspondente.</td>
+</tr>
+<tr>
+<td>US10</td>
+<td>Como <strong>jogador</strong>, quero ver um temporizador para cada jogador, para saber quanto tempo me resta.</td>
+<td>Ambos os jogadores têm relógio visível; o ativo está destacado.</td>
+</tr>
+<tr>
+<td>US11</td>
+<td>Como <strong>jogador</strong>, quero poder desistir do jogo ("Resign"), para terminar uma partida a qualquer momento.</td>
+<td>Ao desistir, o jogo termina e é mostrado o ecrã final.</td>
+</tr>
+<tr>
+<td>US12</td>
+<td>Como <strong>jogador</strong>, quero, no fim do jogo, ver o meu nível, a experiência e a recompensa em moedas, e escolher "Play again" ou "Leave room".</td>
+<td>O ecrã final mostra nível, recompensa e os dois botões.</td>
+</tr>
+<tr>
+<td>US13</td>
+<td>Como <strong>jogador</strong>, quero conversar com o adversário através do chat, para comunicar durante o jogo.</td>
+<td>É possível enviar mensagens visíveis na sala.</td>
+</tr>
+<tr>
+<td>US14</td>
+<td>Como <strong>organizador</strong>, quero criar um torneio de Batalha Naval privado e partilhar o link, para organizar um campeonato entre amigos.</td>
+<td><code>create-tournament?game=Battleships</code> permite criar torneio e obter link.</td>
+</tr>
+<tr>
+<td>US15</td>
+<td>Como <strong>jogador</strong>, quero ver a lista de torneios disponíveis e os meus torneios, para poder participar.</td>
+<td>"See all" e "My tournaments" listam torneios.</td>
+</tr>
+<tr>
+<td>US16</td>
+<td>Como <strong>jogador</strong>, quero consultar o leaderboard diário e o ranking RANKA, para comparar o meu desempenho.</td>
+<td>É mostrada a contagem decrescente até 00:00:00 e o ranking dos últimos 30 dias.</td>
+</tr>
+<tr>
+<td>US17</td>
+<td>Como <strong>jogador</strong>, quero consultar o meu histórico de partidas de Batalha Naval, para rever os meus resultados.</td>
+<td><code>match-history?gameType=Battleships</code> lista partidas anteriores.</td>
+</tr>
+<tr>
+<td>US18</td>
+<td>Como <strong>jogador</strong>, quero aceder à loja (avatares, emojis, moedas), para personalizar o meu perfil.</td>
+<td>A página <code>/en/shop</code> mostra as categorias.</td>
+</tr>
+<tr>
+<td>## Testes de aceitação com Selenium</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><em>(Espaço reservado para documentação dos testes desenvolvidos com Selenium WebDriver na Parte 1 e Parte B).</em></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="suite-de-batalha-naval-do-aluno-129829">Suite de Batalha Naval do aluno 129829</h3>
+<p><strong>Parte 1 – Selenium IDE e Selenium WebDriver</strong></p>
+<p>Os cenários <code>UserStoryTest7</code>, <code>UserStoryTest10</code>, <code>UserStoryTest12</code> e <code>UserStoryTest18</code> estão gravados em <code>TestSuite_129829.side</code>, com a descrição dos passos de execução. Para os executar no Selenium IDE, basta abrir o ficheiro e iniciar a execução da suite.</p>
+<p>A versão Selenium WebDriver segue a arquitetura <em>Page Object Model</em> (POM). As <em>Page Object Classes</em> (<code>ShopPage</code>, etc.) encontram-se no pacote <code>iscteiul.ista.blackbattleship.testsuite_129829.pages</code> e as <em>Page Test Classes</em> (<code>UserStoryTest7</code>, <code>UserStoryTest10</code>, <code>UserStoryTest12</code> e <code>UserStoryTest18</code>) no pacote <code>iscteiul.ista.blackbattleship.testsuite_129829.tests</code>.</p>
+<table>
+<thead>
+<tr>
+<th>User story</th>
+<th>Cenário verificado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US7</td>
+<td>Permite disparar sobre a grelha do adversário, alternando a vez de jogo e mantendo a jogada após acerto.</td>
+</tr>
+<tr>
+<td>US10</td>
+<td>Exibe e valida o temporizador de cada jogador durante a partida, destacando o jogador ativo.</td>
+</tr>
+<tr>
+<td>US12</td>
+<td>Apresenta o ecrã final do jogo com o nível, a experiência e a recompensa em moedas, disponibilizando os botões "Play again" e "Leave room".</td>
+</tr>
+<tr>
+<td>US18</td>
+<td>Permite aceder à loja (<code>/en/shop</code>) e valida o carregamento das diferentes categorias de itens (avatares, emojis, moedas).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parte 2 – Selenide e Allure Report</strong></p>
+<p>A suite Selenide está implementada no pacote <code>testsuite_129829</code>. Os testes utilizam a classe base <code>PapergamesSelenide</code>, garantindo a gestão automática do ciclo de vida do <em>WebDriver</em> e o fecho de avisos de consentimento/cookies.</p>
+<p>Para executar a suite completa de testes no terminal na raiz do projeto:</p>
+<pre><code class="language-bash">./mvnw '-Dtest=testsuite_129829/**/*Test' test
+
+### Suite de Batalha Naval do aluno 129841
+
+Os cenários `UserStoryTest14` a `UserStoryTest17` estão em `TestSuite_129841.side`. Para os executar no Selenium IDE, abre o ficheiro, inicia sessão no Papergames no mesmo navegador e fecha o aviso de consentimento, se aparecer. A US14 cria um torneio privado de teste. A US15 no Selenium IDE pressupõe que a conta tem um torneio pessoal, por exemplo o que foi criado pela US14.
+
+O ficheiro SIDE usa como base a gravação manual feita no Selenium IDE para Firefox. O projeto e os quatro testes conservam os identificadores da gravação. Os passos foram ajustados para usar localizadores estáveis e manter as verificações de aceitação da versão anterior. Na US14, `assert` compara a variável `openedUrl` com o endereço de partilha guardado em `shareUrl`. A suite executa os cenários em série, com uma sessão WebDriver por cenário e o mesmo perfil Chrome autenticado. [Documentação do comando assert](https://www.selenium.dev/selenium-ide/docs/en/api/commands#assert)
+
+A execução do ficheiro final no Chrome com `selenium-side-runner` 4.0.13 registou quatro cenários aprovados, zero falhas e zero ignorados.
+
+Para a suite WebDriver, abre o PowerShell na raiz do projeto e usa um perfil de Chrome dedicado a estes testes.
+
+```powershell
+$perfilPapergames = Join-Path (Get-Location) 'target\papergames-chrome-profile'
+.\mvnw.cmd '-Dtest=UserStory14Test,UserStory15Test,UserStory16Test,UserStory17Test' &quot;-Dpapergames.chrome.profile=$perfilPapergames&quot; '-Dpapergames.login.seconds=180' test
+</code></pre>
+<p>Inicia sessão na janela do Chrome que os testes abrem. Usa o nickname <code>LEI-129841</code> na conta de teste. A US17 confirma a navegação até ao histórico e o filtro de Batalha Naval no URL. A conta utilizada apresentou o estado de histórico vazio. Esta validação não verifica o conteúdo de linhas de partidas anteriores, como o adversário, o resultado ou a data. Consulta os totais em <code>target/surefire-reports</code>, já que o POM permite que o Maven termine com sucesso mesmo quando um teste falha.</p>
+<h3 id="suite-de-batalha-naval-do-aluno-129849">Suite de Batalha Naval do aluno 129849</h3>
+<p><strong>Parte 1 – Selenium IDE e Selenium WebDriver</strong></p>
+<p>Os cenários <code>UserStoryTest1</code>, <code>UserStoryTest3</code>, <code>UserStoryTest4</code> e <code>UserStoryTest11</code> estão gravados em <code>TestSuite_129849.side</code>, com uma descrição em cada passo. Para os executar no Selenium IDE, abre o ficheiro e corre a suite. Os testes usam localizadores estáveis (texto dos botões, <code>alt</code> das imagens) e esperas explícitas (<code>wait for element visible</code>) antes das verificações.</p>
+<p>A versão Selenium WebDriver segue o padrão <em>Page Object Model</em>. As <em>Page Object Classes</em> (<code>UserStory1</code>, <code>UserStory3</code>, <code>UserStory4</code> e <code>UserStory11</code>) estão em <code>src/main/java/iscteiul/ista/blackbattleship</code>, e as <em>Page Test Classes</em> (<code>UserStory1Test</code>, <code>UserStory3Test</code>, <code>UserStory4Test</code> e <code>UserStory11Test</code>) estão em <code>src/test/java/iscteiul/ista/blackbattleship</code>.</p>
+<table>
+<thead>
+<tr>
+<th>User story</th>
+<th>Cenário verificado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US1</td>
+<td>A página da Batalha Naval abre a partir da página inicial e mostra o título e os botões "Play with a friend", "Play vs robot" e "Play online".</td>
+</tr>
+<tr>
+<td>US3</td>
+<td>"Play vs robot" abre uma sala de jogo (<code>/r/...</code>) contra o "Paper Man", com o tabuleiro "Your boats".</td>
+</tr>
+<tr>
+<td>US4</td>
+<td>"Play with a friend" gera um link de convite e mostra "Share this link with a friend".</td>
+</tr>
+<tr>
+<td>US11</td>
+<td>Depois do primeiro disparo, "Resign" pede confirmação e, ao confirmar, o jogo termina e volta à página da Batalha Naval.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parte 2 – Selenide e Allure Report</strong></p>
+<p>A suite Selenide está no pacote <code>testsuite_129849</code>. As páginas-objeto estão em <code>testsuite_129849.pages</code>: a classe base <code>PapergamesPage</code> e as classes <code>UserStory1</code>, <code>UserStory3</code>, <code>UserStory4</code> e <code>UserStory11</code>, com <em>Page Factory</em> (<code>@FindBy</code>). As classes de teste estão em <code>testsuite_129849.tests</code>.</p>
+<p>Os testes correm num Chrome sem sessão iniciada (convidado). A classe base fecha a janela de consentimento de cookies, se aparecer, e preenche o nickname pedido a convidados ("Who are you?"). Por isso, não é preciso iniciar sessão nem preparar um perfil de Chrome.</p>
+<p>Para executar a suite, abre o terminal na raiz do projeto:</p>
+<pre><code class="language-bash">./mvnw '-Dtest=testsuite_129849/**/*Test' test
+</code></pre>
+<p>Para gerar o relatório Allure a partir dos resultados em <code>target/allure-results</code>:</p>
+<pre><code class="language-bash">.allure/allure-2.30.0/bin/allure generate target/allure-results -o target/allure-report --clean
+</code></pre>
+<p>O relatório da execução entregue (4 testes, 100% aprovados) está em <code>reports/129849-selenide-20261206-1426</code>.</p>
+<h3 id="suite-de-batalha-naval-do-aluno-129870">Suite de Batalha Naval do aluno 129870</h3>
+<p>Os cenários <code>UserStory2Test</code>, <code>UserStory6Test</code>, <code>UserStory8Test</code> e <code>UserStory9Test</code> estão implementados no pacote <code>testsuite_129870</code> (com os respetivos <em>Page Objects</em> em <code>testsuite_129870.pages</code> e as classes de teste em <code>testsuite_129870.tests</code>). Para os executar no Selenium IDE (Parte 1), abre o ficheiro <code>.side</code> correspondente, inicia sessão no Papergames no mesmo navegador e fecha o aviso de consentimento, se aparecer.</p>
+<p>Os testes foram estruturados seguindo o padrão <em>Page Object Model</em> com Selenide e JUnit 5, utilizando localizadores estáveis e esperas explícitas para validar os fluxos de aceitação definidos nas respetivas histórias de utilizador. A suíte executa os cenários em série, recorrendo a um perfil de Chrome autenticado para manter a sessão ativa entre execuções.</p>
+<p>Para executar a suíte Selenide/WebDriver (Parte 2), abre o PowerShell na raiz do projeto e utiliza um perfil de Chrome dedicado a estes testes:</p>
+<pre><code class="language-powershell">$perfilPapergames = Join-Path (Get-Location) 'target\papergames-chrome-profile'
+.\mvnw.cmd '-Dtest=UserStory2Test,UserStory6Test,UserStory8Test,UserStory9Test' &quot;-Dpapergames.chrome.profile=$perfilPapergames&quot; test
+Inicia sessão na janela do Chrome que os testes abrem utilizando o nickname LEI-129870 na conta de teste. Para gerar e consultar os relatórios detalhados da execução com o Allure Report, executa:
+
+Os testes da pasta `testsuite_129870` requerem uma sessão iniciada num perfil Chrome dedicado (as versões recentes do Chrome não permitem ao Selenium controlar diretamente o perfil normal). Abra esse perfil uma vez, aceite os cookies e inicie sessão no Papergames:
+
+```powershell
+$profile = &quot;$env:USERPROFILE\ChromeProfiles\papergames-129870&quot;
+&amp; &quot;$env:ProgramFiles\Google\Chrome\Application\chrome.exe&quot; &quot;--user-data-dir=$profile&quot; &quot;https://papergames.io/pt-br/&quot;
+# Aceite os cookies e inicie sessão no site; feche essa janela antes de correr os testes.
+./mvnw.cmd &quot;-Dpapergames.chrome.profile=$profile&quot; &quot;-Dtest=UserStoryTest2,UserStoryTest6,UserStoryTest8,UserStoryTest9&quot; test
+</code></pre>
+<p>No IntelliJ, depois de configurar o perfil uma vez, pode clicar com o botão direito na pasta <code>testsuite_129870</code> e escolher <strong>Run 'All Tests'</strong>. Os testes detetam automaticamente o perfil em <code>~/ChromeProfiles/papergames-129870</code>; se o guardar noutro local, configure <code>-Dpapergames.chrome.profile=&lt;caminho&gt;</code> na configuração de execução. Feche a janela Chrome desse perfil antes de correr os testes. Uma legenda no topo da janela indica o teste e a ação em curso; entre ações importantes há uma pausa de 2 segundos para ser possível acompanhar. Para alterar esse intervalo, configure <code>-Dpapergames.step.delay.ms=&lt;milissegundos&gt;</code> na execução. Se surgir novamente o diálogo de cookies ou de início de sessão, o teste aguarda até 120 segundos por uma ação manual. Sem um perfil configurado, estes testes são ignorados.</p>
+<p>O relatório Allure atualizado dos quatro testes Selenide encontra-se em <code>reports/129870-selenide</code>. O US9 atual verifica a seleção de uma arma especial; não confirma a recolha de presentes, pois esse comportamento ainda não está coberto pelo teste.</p>
+</main>
+
+<footer>
+    BlackBattleship — Software Engineering 2026/2027
+</footer>
+</body>
+</html>

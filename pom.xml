@@ -99,6 +99,29 @@
                 <artifactId>allure-maven</artifactId>
                 <version>2.15.2</version>
             </plugin>
+            <plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-site-plugin</artifactId>
+    <version>3.21.0</version>
+</plugin>
         </plugins>
     </build>
+    <reporting>
+    <outputDirectory>${project.basedir}/docs</outputDirectory>
+
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.11.2</version>
+            <reportSets>
+                <reportSet>
+                    <reports>
+                        <report>javadoc</report>
+                    </reports>
+                </reportSet>
+            </reportSets>
+        </plugin>
+    </plugins>
+</reporting>
 </project>
